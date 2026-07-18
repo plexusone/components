@@ -1,0 +1,73 @@
+site_name: PlexusOne Components
+site_description: A brand-neutral component library — one component, every brand.
+site_url: https://plexusone.github.io/components
+repo_url: https://github.com/plexusone/components
+repo_name: plexusone/components
+
+theme:
+  name: material
+  palette:
+    # Dark mode first (PlexusOne default)
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - content.code.annotate
+
+extra_css:
+  - stylesheets/extra.css
+
+markdown_extensions:
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - admonition
+  - pymdownx.details
+  - tables
+  - toc:
+      permalink: true
+
+# The interactive gallery under docs/gallery/ is generated raw HTML (self-contained),
+# copied verbatim into the built site. It is linked from the nav but not rendered as
+# a markdown page; suppress the "not in nav" warnings for its parts.
+not_in_nav: |
+  /gallery/components/*
+  /gallery/assets/*
+  /gallery/lit/*
+
+nav:
+  - Home: index.md
+  - Workflow: workflow.md
+  - Architecture: architecture.md
+  - Theming: theming.md
+  - Naming & Namespacing: naming.md
+  - Accessibility: accessibility.md
+  - Creating a Component: creating-components.md
+  - Live Gallery: gallery/index.html
+  - Specs:
+      - PRD: specs/PRD.md
+      - TRD: specs/TRD.md
+      - Plan: specs/PLAN.md
+      - Roadmap: specs/ROADMAP.md
+      - Component Backlog: specs/BACKLOG.md
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/plexusone/components
