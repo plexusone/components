@@ -27,6 +27,29 @@ components/
 └── README.md
 ```
 
+## Why build our own?
+
+**Multi-brand token theming is not the reason.** One component restyled per brand — even
+live-swapped — is table stakes: Material (`ThemeProvider`), Shadcn (CSS variables), and
+Salesforce Lightning all do it, and a live brand switcher is just swapping CSS-variable
+values. For ordinary single-runtime web UI, an existing token-themed library would serve
+just as well.
+
+The actual forcing functions are narrower:
+
+- **Two renderers from one contract** — components must render both as live Web Components
+  *and* as static, server-generated HTML (a Go widget in `presentation-spec`) for the
+  deck → video/capture pipeline. No off-the-shelf library spans a browser runtime and a Go
+  static renderer from a single contract. This is the real reason we couldn't just adopt.
+- **Domain / presentation components** — protocol sequence diagrams, AAuth identity badges,
+  the deck patterns — aren't available off the shelf.
+- **Open standards, minimal deps** — Web Components + CSS custom properties + JSON Schema:
+  a deliberate framework-agnostic, low-lock-in base (a preference, not a necessity).
+
+For commodity, accessibility-heavy widgets (dialog, combobox) we'd skin a headless primitive
+rather than reinvent — none are on the roadmap. Full rationale:
+[Build vs. adopt (PRD §8b)](docs/specs/PRD.md).
+
 ## How we build: invent direct, refactor to components
 
 New decks/pages/UI are **invented directly** in HTML/CSS aimed at the real target —
