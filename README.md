@@ -1,0 +1,175 @@
+# @plexusone/components
+
+Shared, **brand-neutral** design-system components. One implementation of each
+component; every brand skins it with its own tokens. No component is forked per
+brand.
+
+**Docs & live gallery:** run `npm run docs:serve` and open <http://127.0.0.1:8000>.
+The gallery has a **brand switcher** — flip between three brands (incl. a light one)
+and the whole page reskins live. Key docs: [Workflow](docs/workflow.md) ·
+[Architecture](docs/architecture.md) · [Theming](docs/theming.md) ·
+[Creating a Component](docs/creating-components.md).
+
+```
+components/
+├── contracts/    # component contracts — the source of truth (conform to design-system-spec)
+│   ├── sequence-diagram.json
+│   └── identity-badge.json
+├── lit/          # canonical renderers — Lit Web Components
+│   ├── pds-sequence-diagram.js
+│   └── pds-identity-badge.js
+├── demo/         # open-vocabulary cross-brand proof
+│   └── demo.html
+├── gallery/      # gallery build tooling (build.mjs, examples/, assets/) — build-time
+├── docs/         # MkDocs site (Material); docs/gallery/ is generated
+├── mkdocs.yml
+├── CLAUDE.md     # guidance for Claude Code in this repo
+└── README.md
+```
+
+## How we build: invent direct, refactor to components
+
+New decks/pages/UI are **invented directly** in HTML/CSS aimed at the real target —
+maximum flexibility, no premature constraints. Once the design stabilizes, the
+**recurring / multi-target** pieces are **refactored into components** for reuse and
+maintenance. One-offs stay direct; don't componentize everything. Full rationale and
+checklist in [docs/workflow.md](docs/workflow.md).
+
+## The idea: one component, many skins
+
+A **component** here is a contract plus a renderer, and it commits to two things
+only: its **data shape** (props) and its **theming contract** (the CSS custom
+properties it reads). It hardcodes no colors and no brand decisions. A **design
+system** is then just a *skin* — a palette plus the bindings that fill in the
+theming contract. See `demo/demo.html`: the same `<pds-sequence-diagram>`,
+the same flow data, rendered under three real brands (AIStandards.io, PlexusOne,
+ProductBuildersHQ) purely by swapping token bindings — including light vs dark.
+
+### Open role vocabulary — a *shared* contract
+
+Components don't enumerate roles. Where an element carries a semantic role `X`,
+the renderer reads `var(--role-color-X, currentColor)`. `--role-color-*` is a
+**shared, system-wide** contract: identity roles (agent/human/workload) are a
+design-system semantic, not a per-component one, so *every* role-colored
+component reads the same slots. A brand binds its palette **once** and skins them
+all:
+
+```css
+/* AIStandards.io */                       /* another brand */
+--role-color-agent:    var(--agent);       --role-color-primary: var(--brand-primary);
+--role-color-workload: var(--workload);    --role-color-accent:  var(--brand-accent);
+```
+
+So `agent`/`workload`, `primary`/`accent`, `client`/`server` are all valid — the
+component neither knows nor cares. With no binding it falls back to
+`currentColor`, so it always renders. Components with a lifecycle/verification
+axis read a second shared contract, `--status-color-<status>`, the same way.
+Component-local *structural* surfaces keep a component prefix (`--seq-*`,
+`--badge-*`).
+
+## Two renderers, one contract
+
+Each component has a canonical **Lit Web Component** here (`lit/`) for live
+targets — sites, apps, docs, slides. A **second renderer** realizes the *same
+contract* elsewhere: the `sequence-diagram` component is also a Go widget in
+[`grokify/presentation-spec`](https://github.com/grokify/presentation-spec) for
+static/capture pipelines (server-side HTML → video). Both emit the same class
+names and read the same shared `--role-color-*` contract, so **one skin drives both**
+and their output is pixel-identical (verified: byte-for-byte, sha256 match). Pick the
+renderer that fits the target; the contract and the skin stay put.
+
+| Target | Renderer |
+|--------|----------|
+| Website, app, docs, live slides | Lit Web Component (`lit/`) |
+| Static HTML / video capture | `grokify/presentation-spec` Go widget |
+
+## Components
+
+### `sequence-diagram`
+
+UML-style protocol sequence diagram: vertical actor lifelines with ordered
+messages, colored by the open role vocabulary. Element:
+`<pds-sequence-diagram>`.
+
+```js
+import '@plexusone/components/lit/pds-sequence-diagram.js';
+
+el.data = {
+  eyebrow: 'Identity-Only',            // optional header
+  heading: 'Sign. Verify. Access.',
+  actors: [
+    { id: 'a', label: 'Agent',    role: 'agent' },
+    { id: 'b', label: 'Resource', role: 'workload' },
+  ],
+  messages: [
+    { from: 'a', to: 'b', label: 'Signed request', note: 'RFC 9421', role: 'agent' },
+    { from: 'b', to: 'b', label: 'Verify signature', role: 'workload' },   // from==to → self-call
+    { from: 'b', to: 'a', label: '200 OK', role: 'workload', dashed: true },
+  ],
+  footnote: '— solid: always · – – dashed: only on cache miss',
+};
+```
+
+Full contract: [`contracts/sequence-diagram.json`](contracts/sequence-diagram.json).
+
+### `identity-badge`
+
+A verifiable AAuth identity chip — an agent, human, or workload — with an identifier,
+optional label, and lifecycle/verification status. Two open axes: `kind`
+(→ `--role-color-<kind>`) and `status` (→ `--status-color-<status>`). Variants
+`chip`/`card`; states verified/pending/unverified/revoked. Element:
+`<pds-identity-badge>`.
+
+```js
+import '@plexusone/components/lit/pds-identity-badge.js';
+
+el.data = {
+  identifier: 'aauth:billing@acme.example',
+  label: 'Billing Agent',
+  kind: 'agent',            // → var(--role-color-agent)
+  status: 'verified',       // → var(--status-color-verified)
+  variant: 'chip',          // or 'card' (adds identifier line + fingerprint)
+};
+```
+
+Full contract: [`contracts/identity-badge.json`](contracts/identity-badge.json).
+
+## Consuming
+
+```js
+import '@plexusone/components/lit/pds-sequence-diagram.js';
+```
+
+A component reads its skin from the shared `--role-color-*` / `--status-color-*`
+contracts (plus its own `--<prefix>-*` structural tokens) on an ancestor, typically
+`:root`. Provide them from your design system's tokens — e.g.
+[`aistandardsio-design-system/web-components/tokens.css`](https://github.com/aistandardsio/aistandardsio-design-system/tree/main/web-components).
+Custom properties inherit through the shadow boundary, so setting them on the page
+skins the Web Component too. See [Theming](docs/theming.md).
+
+## Accessibility
+
+Policy: **align to the standard (WAI-ARIA APG), own the API, defer library leverage.**
+Every component declares its APG pattern in `accessibility.ariaPattern` — an APG widget
+pattern (`Dialog`, `Tabs`, …) or `non-interactive` for presentational components. We align
+*behavior* (roles/keyboard/focus) to the APG, never reshape our data-driven API to mirror a
+vendor; meaning is never carried by color alone. We don't adopt a third-party a11y library
+today (most are React-coupled and fight the Web-Component/standards choice, and our current
+set is presentational). See [Accessibility](docs/accessibility.md).
+
+## Docs & build
+
+```bash
+npm run docs:build   # regenerate the interactive gallery into docs/gallery/
+npm run docs:serve   # regenerate + MkDocs preview at http://127.0.0.1:8000
+npm run docs:site    # regenerate + build the static site to ./site
+npm run validate     # dss contract validate ./contracts
+npm run demo         # serve this dir; open /demo/demo.html (open-vocabulary demo)
+```
+
+`docs/gallery/` and `site/` are generated build output (gitignored) — regenerate with
+`node gallery/build.mjs`, don't hand-edit.
+
+## License
+
+MIT
