@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Stepper — plexus/components</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/brands.css" />
+<link rel="stylesheet" href="../assets/gallery.css" />
+</head>
+<body>
+<div class="topbar">
+  <a class="brandmark" href="../index.html">plexus<span class="dot">/</span>components</a>
+  <div class="spacer"></div>
+  <div class="brandswitch"><span class="lbl">Brand</span></div>
+</div>
+<div class="wrap">
+  <div class="page-head">
+    <div class="cat">navigation</div>
+    <h1>Stepper</h1>
+    <p class="desc">A presentational sequence of stages/steps connected by arrows — e.g. a lifecycle (proposed → approved → active → complete). Each stage is a labeled node with an optional description. Data-driven; not an interactive form control. Each stage's accent reads the shared --role-color-&lt;role&gt;. Structural surfaces use --step-* tokens. No brand tokens. Realized as the Lit Web Component lit/pds-stepper.js.</p>
+  </div>
+
+  <section class="block">
+    <h2 class="sec">Live examples — <span data-now-brand>AIStandards.io</span></h2>
+    <div class="example">
+      <div class="ex-head"><h3>Mission lifecycle</h3><p>A presentational stage track (not an interactive wizard). Each stage's accent reads the shared --role-color-&lt;role&gt;.</p></div>
+      <div class="canvas stage">
+        <pds-stepper data-ex="0" style="display:block;height:170px;width:100%"></pds-stepper>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2 class="sec">API</h2>
+    <div class="spec"><div class="cap">Props</div><table>
+    <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+    <tbody><tr>
+      <td><span class="name">stages</span><span class="req">req</span></td>
+      <td><code>array</code></td>
+      <td class="muted">Ordered stages, left to right. Each: { label: string, description?: string, role?: string (open → accent) }.</td>
+    </tr><tr>
+      <td><span class="name">label</span></td>
+      <td><code>string</code></td>
+      <td class="muted">Accessible name for the sequence.</td>
+    </tr></tbody></table></div>
+    <div class="spec"><div class="cap">Variants</div><table>
+    <thead><tr><th>Variant</th><th>Description</th></tr></thead>
+    <tbody><tr>
+      <td><span class="name">default</span> <span class="muted">(default)</span></td>
+      <td class="muted">Horizontal stage cards joined by arrows.</td>
+    </tr></tbody></table></div>
+    <div class="spec"><div class="cap">States</div><table>
+    <thead><tr><th>State</th><th>Description</th></tr></thead>
+    <tbody><tr>
+      <td><span class="name">default</span></td>
+      <td class="muted">Static (presentational; no active-step state).</td>
+    </tr></tbody></table></div>
+    <div class="spec"><div class="cap">Theming contract — prefix <code>--step-*</code></div>
+    <table><thead><tr><th>CSS property</th><th>Semantic</th><th>Notes</th></tr></thead>
+    <tbody><tr>
+      <td><code>--role-color-&lt;role&gt;</code><span class="shared">shared</span></td>
+      <td class="muted">role-color</td>
+      <td class="muted">SHARED. Accent for a stage (label, border, tint).</td>
+    </tr><tr>
+      <td><code>--step-bg</code></td>
+      <td class="muted">surface</td>
+      <td class="muted">Stage background tint.</td>
+    </tr><tr>
+      <td><code>--step-border</code></td>
+      <td class="muted">border</td>
+      <td class="muted">Stage border.</td>
+    </tr><tr>
+      <td><code>--step-desc-color</code></td>
+      <td class="muted">text</td>
+      <td class="muted">Stage description color.</td>
+    </tr><tr>
+      <td><code>--step-connector-color</code></td>
+      <td class="muted">border</td>
+      <td class="muted">Arrow connector color.</td>
+    </tr></tbody></table>
+    <div class="cap" style="border-top:1px solid var(--line);border-bottom:none;text-transform:none;letter-spacing:0;color:var(--text-muted);font-family:var(--font-sans)">SHARED --role-color-&lt;role&gt; per stage accent; component-local --step-* for surfaces. Set on :root to inherit into the shadow DOM.</div></div>
+  </section>
+
+  <section class="block">
+    <h2 class="sec">Usage</h2>
+    <div class="usage">
+    <h4>Intent</h4><p class="muted">Show the stages of a process or lifecycle and how they progress.</p>
+    <h4>Example usage</h4><ul><li><code>stages:[{label:'Proposed',description:'Agent submits objective',role:'muted'},{label:'Approved',description:'Human grants a subset',role:'human'},{label:'Active',role:'agent'},{label:'Complete',role:'success'}]</code></li></ul>
+    <h4>Anti-patterns</h4><ul><li class="anti">Using it as an interactive wizard (it is display-only)</li><li class="anti">More than ~6 stages (cramped)</li><li class="anti">Hardcoding stage colors instead of role</li></ul>
+    <h4>Accessibility</h4><ul><li>APG pattern: <code>non-interactive: ordered list of stages (role=list). NOT the interactive APG-'stepper'/wizard pattern — it displays a process, it does not navigate one.</code></li><li>ARIA role: <code>list</code></li><li>Requires: label / aria-label</li><li class="muted">Stages are read in order; labels and descriptions carry meaning. Accent is decorative.</li></ul>
+  </div>
+  </section>
+</div>
+<footer><div class="wrap">
+    <span>@plexusone/components — one component, every brand.</span>
+    <span>·</span>
+    <span>Pages generated from <code class="mono">contracts/*.json</code> by <code class="mono">gallery/build.mjs</code>.</span>
+  </div></footer>
+
+<script type="application/json" id="ex-data">{"preview":{"height":130,"data":{"stages":[{"label":"Proposed","role":"muted"},{"label":"Approved","role":"human"},{"label":"Active","role":"agent"},{"label":"Complete","role":"success"}]}},"examples":[{"title":"Mission lifecycle","note":"A presentational stage track (not an interactive wizard). Each stage's accent reads the shared --role-color-<role>.","tag":"pds-stepper","height":170,"data":{"stages":[{"label":"Proposed","description":"Agent submits objective + requested permissions + interaction type","role":"muted"},{"label":"Approved","description":"Human grants a subset, denies, or constrains — may go pending","role":"human"},{"label":"Active","description":"Agent operates within the mission envelope","role":"agent"},{"label":"Complete","description":"Authority ends with the goal, not a fixed clock","role":"success"}]}}]}</script>
+<script type="module">
+  import '../lit/pds-stepper.js';
+  const ex = JSON.parse(document.getElementById('ex-data').textContent);
+  ex.examples.forEach((e, i) => {
+    if (e.items) {
+      e.items.forEach((it, j) => {
+        const el = document.querySelector('[data-ex="' + i + '"][data-item="' + j + '"]');
+        if (el) el.data = it.data;
+      });
+    } else {
+      const el = document.querySelector('[data-ex="' + i + '"]');
+      if (el) el.data = e.data;
+    }
+  });
+</script>
+<script src="../assets/gallery.js"></script>
+</body>
+</html>

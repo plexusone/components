@@ -1,0 +1,15 @@
+/* MkDocs Material chrome accent for the components docs.
+   This colors the DOCS site chrome only — it is not a component brand. The live
+   gallery carries its own brand switcher. */
+:root {
+  --md-primary-fg-color: #ff6b00;
+  --md-primary-fg-color--light: #ff8a33;
+  --md-primary-fg-color--dark: #cc5500;
+  --md-accent-fg-color: #ff6b00;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-default-bg-color: #0a0a0f;
+  --md-default-fg-color: #e4e4ed;
+  --md-code-bg-color: #12121a;
+}

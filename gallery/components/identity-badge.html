@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Identity Badge — plexus/components</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/brands.css" />
+<link rel="stylesheet" href="../assets/gallery.css" />
+</head>
+<body>
+<div class="topbar">
+  <a class="brandmark" href="../index.html">plexus<span class="dot">/</span>components</a>
+  <div class="spacer"></div>
+  <div class="brandswitch"><span class="lbl">Brand</span></div>
+</div>
+<div class="wrap">
+  <div class="page-head">
+    <div class="cat">identity</div>
+    <h1>Identity Badge</h1>
+    <p class="desc">A compact, verifiable identity chip for an AAuth principal — an agent, human, or workload — showing its identifier (e.g. aauth:billing@acme.example), an optional label, and a lifecycle/verification status. Two axes: kind (an open ROLE, colored via the shared --role-color-&lt;kind&gt; contract) and status (an open lifecycle STATE, colored via the shared --status-color-&lt;status&gt; contract). Brand- and vocabulary-neutral: the component hardcodes no roles, no statuses, and no colors. Realized as the Lit Web Component lit/pds-identity-badge.js.</p>
+  </div>
+
+  <section class="block">
+    <h2 class="sec">Live examples — <span data-now-brand>AIStandards.io</span></h2>
+    <div class="example">
+      <div class="ex-head"><h3>Chips — kind × status</h3><p>The kind color comes from the shared --role-color-* contract; the status color from --status-color-*. Both are decorative — the status word carries the meaning.</p></div>
+      <div class="canvas wrap-items">
+        <pds-identity-badge data-ex="0" data-item="0"></pds-identity-badge>
+        <pds-identity-badge data-ex="0" data-item="1"></pds-identity-badge>
+        <pds-identity-badge data-ex="0" data-item="2"></pds-identity-badge>
+        <pds-identity-badge data-ex="0" data-item="3"></pds-identity-badge>
+        <pds-identity-badge data-ex="0" data-item="4"></pds-identity-badge>
+      </div>
+    </div>
+    <div class="example">
+      <div class="ex-head"><h3>Chips — identifier only (no label)</h3></div>
+      <div class="canvas wrap-items">
+        <pds-identity-badge data-ex="1" data-item="0"></pds-identity-badge>
+        <pds-identity-badge data-ex="1" data-item="1"></pds-identity-badge>
+      </div>
+    </div>
+    <div class="example">
+      <div class="ex-head"><h3>Cards — with key fingerprint</h3><p>The card variant adds the full identifier and an optional key fingerprint — for docs, audit logs, and consent screens.</p></div>
+      <div class="canvas wrap-items">
+        <pds-identity-badge data-ex="2" data-item="0"></pds-identity-badge>
+        <pds-identity-badge data-ex="2" data-item="1"></pds-identity-badge>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2 class="sec">API</h2>
+    <div class="spec"><div class="cap">Props</div><table>
+    <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+    <tbody><tr>
+      <td><span class="name">identifier</span><span class="req">req</span></td>
+      <td><code>string</code></td>
+      <td class="muted">The AAuth identity URI, e.g. &quot;aauth:billing@acme.example&quot;. Rendered in monospace; always present in the card variant, and as the chip's primary text when no label is given.</td>
+    </tr><tr>
+      <td><span class="name">label</span></td>
+      <td><code>string</code></td>
+      <td class="muted">Optional human-friendly name, e.g. &quot;Billing Agent&quot;. When present it is the chip's primary text and the identifier becomes secondary.</td>
+    </tr><tr>
+      <td><span class="name">kind</span></td>
+      <td><code>string</code></td>
+      <td class="muted">The identity's role — an OPEN token colored via the shared --role-color-&lt;kind&gt; (e.g. agent, human, workload; another brand may use primary, service). Drives the pip, border, and label color. Empty renders in currentColor.</td>
+    </tr><tr>
+      <td><span class="name">status</span></td>
+      <td><code>string</code></td>
+      <td class="muted">Lifecycle/verification state — an OPEN token colored via the shared --status-color-&lt;status&gt; (conventionally verified | pending | unverified | revoked). Drives the status pip and tag. Empty renders no status tag.</td>
+    </tr><tr>
+      <td><span class="name">fingerprint</span></td>
+      <td><code>string</code></td>
+      <td class="muted">Optional short key fingerprint (e.g. &quot;SHA256:aB3d…9f&quot;), shown only in the card variant.</td>
+    </tr><tr>
+      <td><span class="name">variant</span></td>
+      <td><code>string</code> <span class="muted">= chip</span></td>
+      <td class="muted">&quot;chip&quot; (compact inline) or &quot;card&quot; (block with identifier + fingerprint).</td>
+    </tr></tbody></table></div>
+    <div class="spec"><div class="cap">Variants</div><table>
+    <thead><tr><th>Variant</th><th>Description</th></tr></thead>
+    <tbody><tr>
+      <td><span class="name">chip</span> <span class="muted">(default)</span></td>
+      <td class="muted">Compact inline pill: status pip + label/identifier + status tag. Default.</td>
+    </tr><tr>
+      <td><span class="name">card</span></td>
+      <td class="muted">Block form: adds the full identifier line and an optional key fingerprint. For docs/detail contexts.</td>
+    </tr></tbody></table></div>
+    <div class="spec"><div class="cap">States</div><table>
+    <thead><tr><th>State</th><th>Description</th></tr></thead>
+    <tbody><tr>
+      <td><span class="name">verified</span></td>
+      <td class="muted">Proof-of-possession validated; the identity's key signature checked out. Colored via --status-color-verified.</td>
+    </tr><tr>
+      <td><span class="name">pending</span></td>
+      <td class="muted">Awaiting verification or deferred consent (e.g. AAuth 202 Accepted). Colored via --status-color-pending.</td>
+    </tr><tr>
+      <td><span class="name">unverified</span></td>
+      <td class="muted">No proof presented or checked; informational only. Colored via --status-color-unverified.</td>
+    </tr><tr>
+      <td><span class="name">revoked</span></td>
+      <td class="muted">Key or delegation revoked; the identity must not be trusted. Colored via --status-color-revoked.</td>
+    </tr></tbody></table></div>
+    <div class="spec"><div class="cap">Theming contract — prefix <code>--badge-*</code></div>
+    <table><thead><tr><th>CSS property</th><th>Semantic</th><th>Notes</th></tr></thead>
+    <tbody><tr>
+      <td><code>--role-color-&lt;kind&gt;</code><span class="shared">shared</span></td>
+      <td class="muted">role-color</td>
+      <td class="muted">SHARED across components. Color for an identity of kind &lt;kind&gt; (pip/border/label).</td>
+    </tr><tr>
+      <td><code>--status-color-&lt;status&gt;</code><span class="shared">shared</span></td>
+      <td class="muted">status-color</td>
+      <td class="muted">SHARED across components. Color for lifecycle status &lt;status&gt; (status pip + tag).</td>
+    </tr><tr>
+      <td><code>--badge-radius</code></td>
+      <td class="muted">shape</td>
+      <td class="muted">Corner radius of the chip/card.</td>
+    </tr><tr>
+      <td><code>--badge-bg</code></td>
+      <td class="muted">surface</td>
+      <td class="muted">Chip/card background fill.</td>
+    </tr><tr>
+      <td><code>--badge-label-color</code></td>
+      <td class="muted">label</td>
+      <td class="muted">Primary label text.</td>
+    </tr><tr>
+      <td><code>--badge-id-color</code></td>
+      <td class="muted">identifier</td>
+      <td class="muted">Monospace identifier text.</td>
+    </tr><tr>
+      <td><code>--badge-fingerprint-color</code></td>
+      <td class="muted">fingerprint</td>
+      <td class="muted">Key fingerprint text (card variant).</td>
+    </tr></tbody></table>
+    <div class="cap" style="border-top:1px solid var(--line);border-bottom:none;text-transform:none;letter-spacing:0;color:var(--text-muted);font-family:var(--font-sans)">OPEN theming contract with two SHARED color layers plus component-local structure. (1) --role-color-&lt;kind&gt; (SHARED with sequence-diagram and every role-colored component): the identity's kind color. (2) --status-color-&lt;status&gt; (SHARED with any component that has a status axis): the lifecycle color. (3) component-local --badge-* structural surfaces. All read with a currentColor / sensible fallback, set on :root so they inherit into the shadow DOM. A brand binds --role-color-* and --status-color-* once and skins every component.</div></div>
+  </section>
+
+  <section class="block">
+    <h2 class="sec">Usage</h2>
+    <div class="usage">
+    <h4>Intent</h4><p class="muted">Show who a request or action belongs to — a named, typed, verifiable AAuth identity — with its trust state visible at a glance.</p>
+    <h4>Example usage</h4><ul><li><code>chip: identifier:'aauth:billing@acme.example' label:'Billing Agent' kind:'agent' status:'verified'</code></li><li><code>card: identifier:'aauth:ci@ci.example' kind:'workload' status:'pending' fingerprint:'SHA256:aB3d…9f' variant:'card'  (AAuth 202 deferred consent)</code></li><li><code>revoked: identifier:'aauth:old@x.example' kind:'agent' status:'revoked'  → --status-color-revoked</code></li></ul>
+    <h4>Anti-patterns</h4><ul><li class="anti">Conveying status by color only (drop the status tag) — fails a11y</li><li class="anti">Hardcoding kind or status colors instead of binding --role-color-* / --status-color-*</li><li class="anti">Using it as a clickable control without adding button semantics</li></ul>
+    <h4>Accessibility</h4><ul><li>APG pattern: <code>non-interactive: labeled group (role=group + aria-label; status conveyed as text, not color alone). If ever made activatable, follow the APG Button pattern.</code></li><li>ARIA role: <code>group</code></li><li>Requires: aria-label (identity + status, e.g. &quot;Billing Agent, verified&quot;)</li><li class="muted">The pip and status color are decorative; the status must also be conveyed as text (the status tag) so it is not color-only.</li></ul>
+  </div>
+  </section>
+</div>
+<footer><div class="wrap">
+    <span>@plexusone/components — one component, every brand.</span>
+    <span>·</span>
+    <span>Pages generated from <code class="mono">contracts/*.json</code> by <code class="mono">gallery/build.mjs</code>.</span>
+  </div></footer>
+
+<script type="application/json" id="ex-data">{"preview":{"data":{"identifier":"aauth:billing@acme.example","label":"Billing Agent","kind":"agent","status":"verified","fingerprint":"SHA256:aB3d…9f21","variant":"card"}},"examples":[{"title":"Chips — kind × status","note":"The kind color comes from the shared --role-color-* contract; the status color from --status-color-*. Both are decorative — the status word carries the meaning.","tag":"pds-identity-badge","layout":"wrap","items":[{"data":{"identifier":"aauth:billing@acme.example","label":"Billing Agent","kind":"agent","status":"verified"}},{"data":{"identifier":"aauth:jane@acme.example","label":"Jane Doe","kind":"human","status":"verified"}},{"data":{"identifier":"aauth:ci@ci.example","label":"CI Runner","kind":"workload","status":"pending"}},{"data":{"identifier":"aauth:probe@x.example","label":"Probe","kind":"agent","status":"unverified"}},{"data":{"identifier":"aauth:old@x.example","label":"Retired Agent","kind":"agent","status":"revoked"}}]},{"title":"Chips — identifier only (no label)","tag":"pds-identity-badge","layout":"wrap","items":[{"data":{"identifier":"aauth:billing@acme.example","kind":"agent","status":"verified"}},{"data":{"identifier":"aauth:ci@ci.example","kind":"workload","status":"pending"}}]},{"title":"Cards — with key fingerprint","note":"The card variant adds the full identifier and an optional key fingerprint — for docs, audit logs, and consent screens.","tag":"pds-identity-badge","layout":"wrap","items":[{"data":{"identifier":"aauth:billing@acme.example","label":"Billing Agent","kind":"agent","status":"verified","fingerprint":"SHA256:aB3d…9f21","variant":"card"}},{"data":{"identifier":"aauth:ci@ci.example","label":"CI Runner","kind":"workload","status":"pending","fingerprint":"SHA256:7c0e…14aa","variant":"card"}}]}]}</script>
+<script type="module">
+  import '../lit/pds-identity-badge.js';
+  const ex = JSON.parse(document.getElementById('ex-data').textContent);
+  ex.examples.forEach((e, i) => {
+    if (e.items) {
+      e.items.forEach((it, j) => {
+        const el = document.querySelector('[data-ex="' + i + '"][data-item="' + j + '"]');
+        if (el) el.data = it.data;
+      });
+    } else {
+      const el = document.querySelector('[data-ex="' + i + '"]');
+      if (el) el.data = e.data;
+    }
+  });
+</script>
+<script src="../assets/gallery.js"></script>
+</body>
+</html>

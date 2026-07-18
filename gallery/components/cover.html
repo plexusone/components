@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Cover — plexus/components</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/brands.css" />
+<link rel="stylesheet" href="../assets/gallery.css" />
+</head>
+<body>
+<div class="topbar">
+  <a class="brandmark" href="../index.html">plexus<span class="dot">/</span>components</a>
+  <div class="spacer"></div>
+  <div class="brandswitch"><span class="lbl">Brand</span></div>
+</div>
+<div class="wrap">
+  <div class="page-head">
+    <div class="cat">layout</div>
+    <h1>Cover</h1>
+    <p class="desc">A title/closing hero layout. Slot-based: it vertically centers slotted content (wordmark, heading, lead, footer) with hero spacing and typography; `align` chooses left or center. Doubles as a web page hero. Structural surfaces use --cover-* tokens. No brand tokens. Realized as the Lit Web Component lit/pds-cover.js.</p>
+  </div>
+
+  <section class="block">
+    <h2 class="sec">Live examples — <span data-now-brand>AIStandards.io</span></h2>
+    <div class="example">
+      <div class="ex-head"><h3>Closing cover</h3><p>Slot-based hero: slot the wordmark, heading, and lead; `align` centers it. Doubles as a web page hero.</p></div>
+      <div class="canvas stage">
+        <pds-cover align="center" style="display:block;height:420px;width:100%"><span slot='wordmark'>AIStandards.io</span><h1>Identity for <em>every</em> HTTP client.</h1><p>Agents that act on our behalf need an identity the web can verify, authority bounded by intent, and a human in the loop when it counts.</p></pds-cover>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2 class="sec">API</h2>
+    <div class="spec"><div class="cap">Props</div><table>
+    <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+    <tbody><tr>
+      <td><span class="name">align</span></td>
+      <td><code>string</code> <span class="muted">= left</span></td>
+      <td class="muted">&quot;left&quot; or &quot;center&quot;.</td>
+    </tr></tbody></table></div>
+    <div class="spec"><div class="cap">Variants</div><table>
+    <thead><tr><th>Variant</th><th>Description</th></tr></thead>
+    <tbody><tr>
+      <td><span class="name">left</span> <span class="muted">(default)</span></td>
+      <td class="muted">Left-aligned hero (align='left', default).</td>
+    </tr><tr>
+      <td><span class="name">center</span></td>
+      <td class="muted">Center-aligned hero (align='center').</td>
+    </tr></tbody></table></div>
+    <div class="spec"><div class="cap">States</div><table>
+    <thead><tr><th>State</th><th>Description</th></tr></thead>
+    <tbody><tr>
+      <td><span class="name">default</span></td>
+      <td class="muted">Static.</td>
+    </tr></tbody></table></div>
+    <div class="spec"><div class="cap">Theming contract — prefix <code>--cover-*</code></div>
+    <table><thead><tr><th>CSS property</th><th>Semantic</th><th>Notes</th></tr></thead>
+    <tbody><tr>
+      <td><code>--cover-pad</code></td>
+      <td class="muted">spacing</td>
+      <td class="muted">Hero padding.</td>
+    </tr><tr>
+      <td><code>--cover-title-size</code></td>
+      <td class="muted">type</td>
+      <td class="muted">Heading font size.</td>
+    </tr><tr>
+      <td><code>--cover-title-color</code></td>
+      <td class="muted">heading</td>
+      <td class="muted">Heading color.</td>
+    </tr><tr>
+      <td><code>--cover-lead-color</code></td>
+      <td class="muted">text</td>
+      <td class="muted">Lead color.</td>
+    </tr></tbody></table>
+    <div class="cap" style="border-top:1px solid var(--line);border-bottom:none;text-transform:none;letter-spacing:0;color:var(--text-muted);font-family:var(--font-sans)">Component-local --cover-* structural tokens. Slotted h1/p read --cover-title-color / --cover-lead-color (default inherit). Set on :root to inherit into the shadow DOM.</div></div>
+  </section>
+
+  <section class="block">
+    <h2 class="sec">Usage</h2>
+    <div class="usage">
+    <h4>Intent</h4><p class="muted">Open or close a deck (or a web page) with a prominent title, tagline, and supporting wordmark/footer.</p>
+    <h4>Example usage</h4><ul><li><code>align:'center' + slot wordmark 'AIStandards.io' + h1 'Identity for every HTTP client.' + p tagline + slot footer (3 cards)</code></li></ul>
+    <h4>Anti-patterns</h4><ul><li class="anti">Using multiple covers on one page</li><li class="anti">Putting body content in a cover</li></ul>
+    <h4>Accessibility</h4><ul><li>APG pattern: <code>non-interactive: presentational hero (renders slotted &lt;h1&gt; as the page/section title; wordmark/footer are supporting content)</code></li><li>ARIA role: <code>none (layout; the slotted &lt;h1&gt; provides the heading)</code></li><li class="muted">The slotted heading carries the title; decorative background/wordmark are not essential to read.</li></ul>
+  </div>
+  </section>
+</div>
+<footer><div class="wrap">
+    <span>@plexusone/components — one component, every brand.</span>
+    <span>·</span>
+    <span>Pages generated from <code class="mono">contracts/*.json</code> by <code class="mono">gallery/build.mjs</code>.</span>
+  </div></footer>
+
+<script type="application/json" id="ex-data">{"preview":{"attrs":{"align":"center","style":"--cover-title-size:24px;--cover-pad:18px"},"html":"<span slot='wordmark'>AIStandards.io</span><h1>Identity for every HTTP client.</h1><p>An identity the web can verify.</p>"},"examples":[{"title":"Closing cover","note":"Slot-based hero: slot the wordmark, heading, and lead; `align` centers it. Doubles as a web page hero.","tag":"pds-cover","height":420,"attrs":{"align":"center"},"html":"<span slot='wordmark'>AIStandards.io</span><h1>Identity for <em>every</em> HTTP client.</h1><p>Agents that act on our behalf need an identity the web can verify, authority bounded by intent, and a human in the loop when it counts.</p>"}]}</script>
+<script type="module">
+  import '../lit/pds-cover.js';
+  const ex = JSON.parse(document.getElementById('ex-data').textContent);
+  ex.examples.forEach((e, i) => {
+    if (e.items) {
+      e.items.forEach((it, j) => {
+        const el = document.querySelector('[data-ex="' + i + '"][data-item="' + j + '"]');
+        if (el) el.data = it.data;
+      });
+    } else {
+      const el = document.querySelector('[data-ex="' + i + '"]');
+      if (el) el.data = e.data;
+    }
+  });
+</script>
+<script src="../assets/gallery.js"></script>
+</body>
+</html>

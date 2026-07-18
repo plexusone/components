@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sequence Diagram — plexus/components</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/brands.css" />
+<link rel="stylesheet" href="../assets/gallery.css" />
+</head>
+<body>
+<div class="topbar">
+  <a class="brandmark" href="../index.html">plexus<span class="dot">/</span>components</a>
+  <div class="spacer"></div>
+  <div class="brandswitch"><span class="lbl">Brand</span></div>
+</div>
+<div class="wrap">
+  <div class="page-head">
+    <div class="cat">diagram</div>
+    <h1>Sequence Diagram</h1>
+    <p class="desc">A UML-style protocol sequence diagram: vertical actor lifelines (left to right in declaration order) with ordered messages between them, colored by an open 'role' vocabulary. Brand- and vocabulary-neutral: the component hardcodes no roles or colors. Each design system defines its own role names and binds the shared --role-color-&lt;role&gt; to its palette. Renderers conform to this contract — the Lit Web Component (lit/pds-sequence-diagram.js) and the presentation-spec Go widget both realize it and share the same theming contract.</p>
+  </div>
+
+  <section class="block">
+    <h2 class="sec">Live examples — <span data-now-brand>AIStandards.io</span></h2>
+    <div class="example">
+      <div class="ex-head"><h3>Identity-only access</h3><p>The agent signs every request; the resource verifies it. No token, no authorization server.</p></div>
+      <div class="canvas stage">
+        <pds-sequence-diagram data-ex="0" style="display:block;height:380px;width:100%"></pds-sequence-diagram>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2 class="sec">API</h2>
+    <div class="spec"><div class="cap">Props</div><table>
+    <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+    <tbody><tr>
+      <td><span class="name">eyebrow</span></td>
+      <td><code>string</code></td>
+      <td class="muted">Optional mono kicker line above the heading.</td>
+    </tr><tr>
+      <td><span class="name">heading</span></td>
+      <td><code>string</code></td>
+      <td class="muted">Optional heading rendered above the diagram.</td>
+    </tr><tr>
+      <td><span class="name">subhead</span></td>
+      <td><code>string</code></td>
+      <td class="muted">Optional muted one-line description under the heading.</td>
+    </tr><tr>
+      <td><span class="name">actors</span><span class="req">req</span></td>
+      <td><code>array</code></td>
+      <td class="muted">Lifelines, left to right in order. Each: { id: string (referenced by messages), label: string, role?: string }. role is an OPEN token — any string the consuming design system defines a shared --role-color-&lt;role&gt; for.</td>
+    </tr><tr>
+      <td><span class="name">messages</span><span class="req">req</span></td>
+      <td><code>array</code></td>
+      <td class="muted">Ordered interactions, top to bottom. Each: { from: actorId, to: actorId (from==to renders a self-call), label: string, note?: string, role?: string (open; arrow color), dashed?: boolean }.</td>
+    </tr><tr>
+      <td><span class="name">footnote</span></td>
+      <td><code>string</code></td>
+      <td class="muted">Optional muted caption below the diagram.</td>
+    </tr></tbody></table></div>
+    <div class="spec"><div class="cap">Variants</div><table>
+    <thead><tr><th>Variant</th><th>Description</th></tr></thead>
+    <tbody><tr>
+      <td><span class="name">default</span> <span class="muted">(default)</span></td>
+      <td class="muted">Role-colored lifelines and messages.</td>
+    </tr></tbody></table></div>
+    <div class="spec"><div class="cap">States</div><table>
+    <thead><tr><th>State</th><th>Description</th></tr></thead>
+    <tbody><tr>
+      <td><span class="name">default</span></td>
+      <td class="muted">Static rendered diagram.</td>
+    </tr><tr>
+      <td><span class="name">capture</span></td>
+      <td class="muted">Animation-free rendering for single-frame video capture.</td>
+    </tr></tbody></table></div>
+    <div class="spec"><div class="cap">Theming contract — prefix <code>--seq-*</code></div>
+    <table><thead><tr><th>CSS property</th><th>Semantic</th><th>Notes</th></tr></thead>
+    <tbody><tr>
+      <td><code>--role-color-&lt;role&gt;</code><span class="shared">shared</span></td>
+      <td class="muted">role-color</td>
+      <td class="muted">SHARED across components. Color for actors/messages with role &lt;role&gt;. One per role the design system uses; the role name is open.</td>
+    </tr><tr>
+      <td><code>--seq-label-color</code></td>
+      <td class="muted">message-label</td>
+      <td class="muted">Message label text.</td>
+    </tr><tr>
+      <td><code>--seq-note-color</code></td>
+      <td class="muted">message-note</td>
+      <td class="muted">Dimmed trailing note on a message label.</td>
+    </tr><tr>
+      <td><code>--seq-lifeline</code></td>
+      <td class="muted">lifeline</td>
+      <td class="muted">Vertical lifeline rules.</td>
+    </tr><tr>
+      <td><code>--seq-footnote-color</code></td>
+      <td class="muted">footnote</td>
+      <td class="muted">Footnote / legend text.</td>
+    </tr></tbody></table>
+    <div class="cap" style="border-top:1px solid var(--line);border-bottom:none;text-transform:none;letter-spacing:0;color:var(--text-muted);font-family:var(--font-sans)">OPEN theming contract with two layers. (1) SHARED role colors: the component reads a color for role 'X' from the design-system-wide custom property --role-color-X (falling back to currentColor). --role-color-* is not sequence-specific — it is read by every role-colored component, so a theme binds it once. A theme sets --role-color-&lt;role&gt; for whatever roles its data uses — e.g. aistandardsio binds --role-color-agent: var(--agent); another brand binds --role-color-client: var(--brand-primary). (2) COMPONENT-LOCAL structural surfaces (prefix --seq-*) below. All set on :root so they inherit into light DOM (Go widget) AND the Web Component's shadow DOM.</div></div>
+  </section>
+
+  <section class="block">
+    <h2 class="sec">Usage</h2>
+    <div class="usage">
+    <h4>Intent</h4><p class="muted">Show ordered messages between parties in a protocol flow, colored by an open role vocabulary, without hand-authoring markup.</p>
+    <h4>Example usage</h4><ul><li><code>aistandardsio: actors:[{id:'agent',label:'Agent',role:'agent'},{id:'resource',label:'Resource',role:'workload'}] + :root{--role-color-agent:var(--agent);--role-color-workload:var(--workload)}</code></li><li><code>another brand: actors:[{id:'svc',label:'Service',role:'primary'},{id:'db',label:'Store',role:'accent'}] + :root{--role-color-primary:var(--brand-primary);--role-color-accent:var(--brand-accent)}</code></li></ul>
+    <h4>Anti-patterns</h4><ul><li class="anti">Encoding the diagram as raw HTML instead of actors/messages data</li><li class="anti">Hardcoding brand colors instead of binding --role-color-&lt;role&gt;</li><li class="anti">More than ~6 actors (lanes get cramped at 1280px)</li></ul>
+    <h4>Accessibility</h4><ul><li>APG pattern: <code>non-interactive: labeled image (WAI-ARIA APG has no widget pattern for a static diagram; use role=img + aria-label + a text alternative)</code></li><li>ARIA role: <code>img</code></li><li>Requires: aria-label (summarizing the flow)</li><li class="muted">Provide an aria-label or adjacent prose describing the sequence; arrows are not independently readable.</li></ul>
+  </div>
+  </section>
+</div>
+<footer><div class="wrap">
+    <span>@plexusone/components — one component, every brand.</span>
+    <span>·</span>
+    <span>Pages generated from <code class="mono">contracts/*.json</code> by <code class="mono">gallery/build.mjs</code>.</span>
+  </div></footer>
+
+<script type="application/json" id="ex-data">{"preview":{"height":156,"data":{"actors":[{"id":"agent","label":"Agent","role":"agent"},{"id":"resource","label":"Resource","role":"workload"},{"id":"provider","label":"Provider","role":"agent"}],"messages":[{"from":"agent","to":"resource","label":"Signed request","role":"agent"},{"from":"resource","to":"provider","label":"Fetch keys","role":"muted","dashed":true},{"from":"resource","to":"agent","label":"200 OK","role":"workload"}]}},"examples":[{"title":"Identity-only access","note":"The agent signs every request; the resource verifies it. No token, no authorization server.","tag":"pds-sequence-diagram","height":380,"data":{"eyebrow":"Access Mode · 01 · Identity-Only","heading":"Sign. Verify. Access.","subhead":"A proven identity is enough.","actors":[{"id":"agent","label":"Agent","role":"agent"},{"id":"resource","label":"Resource","role":"workload"},{"id":"provider","label":"Agent Provider","role":"agent"}],"messages":[{"from":"agent","to":"resource","label":"Signed request","note":"RFC 9421","role":"agent"},{"from":"resource","to":"provider","label":"Fetch public keys","note":"if not cached","role":"muted","dashed":true},{"from":"provider","to":"resource","label":"Public keys","role":"muted","dashed":true},{"from":"resource","to":"resource","label":"Verify signature","role":"workload"},{"from":"resource","to":"agent","label":"200 · Protected resource","role":"workload"}],"footnote":"— solid: always · – – dashed: only on cache miss"}}]}</script>
+<script type="module">
+  import '../lit/pds-sequence-diagram.js';
+  const ex = JSON.parse(document.getElementById('ex-data').textContent);
+  ex.examples.forEach((e, i) => {
+    if (e.items) {
+      e.items.forEach((it, j) => {
+        const el = document.querySelector('[data-ex="' + i + '"][data-item="' + j + '"]');
+        if (el) el.data = it.data;
+      });
+    } else {
+      const el = document.querySelector('[data-ex="' + i + '"]');
+      if (el) el.data = e.data;
+    }
+  });
+</script>
+<script src="../assets/gallery.js"></script>
+</body>
+</html>

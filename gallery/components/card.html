@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Card — plexus/components</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/brands.css" />
+<link rel="stylesheet" href="../assets/gallery.css" />
+</head>
+<body>
+<div class="topbar">
+  <a class="brandmark" href="../index.html">plexus<span class="dot">/</span>components</a>
+  <div class="spacer"></div>
+  <div class="brandswitch"><span class="lbl">Brand</span></div>
+</div>
+<div class="wrap">
+  <div class="page-head">
+    <div class="cat">layout</div>
+    <h1>Card</h1>
+    <p class="desc">A themed content container — the workhorse 'glow/tinted card'. Slot-based: it themes a frame (tint, border, glow) plus an eyebrow kicker, and you slot arbitrary body content (heading, text, list, code). The `kind` is an OPEN role colored via the shared --role-color-&lt;kind&gt; contract, which drives the accent, tint, and glow. Brand- and vocabulary-neutral: no roles, colors, or brand tokens are hardcoded. Realized as the Lit Web Component lit/pds-card.js. Web-only (no Go widget yet).</p>
+  </div>
+
+  <section class="block">
+    <h2 class="sec">Live examples — <span data-now-brand>AIStandards.io</span></h2>
+    <div class="example">
+      <div class="ex-head"><h3>Contrast cards — then vs now</h3><p>Slot-based: the card themes the frame + eyebrow; you slot the heading, text, and list. `kind` drives the accent, tint, and glow via the shared --role-color-&lt;kind&gt;.</p></div>
+      <div class="canvas grid" style="--cols:2">
+        <pds-card kind="workload"><span slot='eyebrow'>Then · the written client</span><h3>Authored &amp; registered</h3><ul><li>Developer <strong>writes</strong> the client by hand</li><li><strong>Registered once</strong> — client_id + secret</li><li>Talks to a known, fixed set of services</li><li>Permissions declared at build time</li></ul></pds-card>
+        <pds-card kind="agent"><span slot='eyebrow'>Now · the assembled agent</span><h3>Assembled at runtime</h3><ul><li>Picks its tool chain live, one call at a time</li><li>Meets services it was <strong>never registered with</strong></li><li>Spans orgs, clouds &amp; identity domains</li><li>Authority defined by <strong>mission</strong>, not scope</li></ul></pds-card>
+      </div>
+    </div>
+    <div class="example">
+      <div class="ex-head"><h3>Row variant — numbered takeaways</h3><p>The `row` variant places a lead element (slot='lead', here a number) beside the body.</p></div>
+      <div class="canvas grid" style="--cols:1">
+        <pds-card kind="human" variant="row"><span slot='lead'>1</span><p><strong>Clients get server-grade identity.</strong> Cryptographic, self-published, portable — no registration, no shared secret.</p></pds-card>
+        <pds-card kind="agent" variant="row"><span slot='lead'>2</span><p><strong>Proof-of-possession, not bearer.</strong> Every token bound; every request signed. Leaked ≠ compromised.</p></pds-card>
+        <pds-card kind="workload" variant="row"><span slot='lead'>3</span><p><strong>Mission &gt; scope.</strong> Bounded intent with wide, cross-service reach and a built-in oversight dial.</p></pds-card>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2 class="sec">API</h2>
+    <div class="spec"><div class="cap">Props</div><table>
+    <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+    <tbody><tr>
+      <td><span class="name">kind</span></td>
+      <td><code>string</code></td>
+      <td class="muted">Open role → accent/tint/glow color via the shared --role-color-&lt;kind&gt;. Empty renders in currentColor.</td>
+    </tr><tr>
+      <td><span class="name">variant</span></td>
+      <td><code>string</code> <span class="muted">= default</span></td>
+      <td class="muted">&quot;default&quot; (stacked) or &quot;row&quot; (leading element beside the body).</td>
+    </tr></tbody></table></div>
+    <div class="spec"><div class="cap">Variants</div><table>
+    <thead><tr><th>Variant</th><th>Description</th></tr></thead>
+    <tbody><tr>
+      <td><span class="name">default</span> <span class="muted">(default)</span></td>
+      <td class="muted">Stacked: eyebrow + body, vertical.</td>
+    </tr><tr>
+      <td><span class="name">row</span></td>
+      <td class="muted">Horizontal: a leading element (slot='lead', e.g. a number/icon) beside the body. For recap/takeaway rows.</td>
+    </tr></tbody></table></div>
+    <div class="spec"><div class="cap">States</div><table>
+    <thead><tr><th>State</th><th>Description</th></tr></thead>
+    <tbody><tr>
+      <td><span class="name">default</span></td>
+      <td class="muted">Static themed container.</td>
+    </tr></tbody></table></div>
+    <div class="spec"><div class="cap">Theming contract — prefix <code>--card-*</code></div>
+    <table><thead><tr><th>CSS property</th><th>Semantic</th><th>Notes</th></tr></thead>
+    <tbody><tr>
+      <td><code>--role-color-&lt;kind&gt;</code><span class="shared">shared</span></td>
+      <td class="muted">role-color</td>
+      <td class="muted">SHARED across components. Accent for the card's kind (drives eyebrow, tint, border, glow).</td>
+    </tr><tr>
+      <td><code>--card-radius</code></td>
+      <td class="muted">shape</td>
+      <td class="muted">Corner radius.</td>
+    </tr><tr>
+      <td><code>--card-pad</code></td>
+      <td class="muted">spacing</td>
+      <td class="muted">Inner padding.</td>
+    </tr><tr>
+      <td><code>--card-bg</code></td>
+      <td class="muted">surface</td>
+      <td class="muted">Background fill (defaults to a tint of the accent).</td>
+    </tr><tr>
+      <td><code>--card-border</code></td>
+      <td class="muted">border</td>
+      <td class="muted">Border color.</td>
+    </tr><tr>
+      <td><code>--card-glow</code></td>
+      <td class="muted">shadow</td>
+      <td class="muted">Box-shadow glow.</td>
+    </tr><tr>
+      <td><code>--card-heading</code></td>
+      <td class="muted">heading</td>
+      <td class="muted">Slotted h3 color.</td>
+    </tr><tr>
+      <td><code>--card-fg</code></td>
+      <td class="muted">text</td>
+      <td class="muted">Body text color.</td>
+    </tr></tbody></table>
+    <div class="cap" style="border-top:1px solid var(--line);border-bottom:none;text-transform:none;letter-spacing:0;color:var(--text-muted);font-family:var(--font-sans)">SHARED --role-color-&lt;kind&gt; for the accent (see the sequence-diagram/identity-badge contracts). Component-local structural surfaces use --card-*, all with sensible fallbacks so the card renders unthemed. Set on :root to inherit into the shadow DOM.</div></div>
+  </section>
+
+  <section class="block">
+    <h2 class="sec">Usage</h2>
+    <div class="usage">
+    <h4>Intent</h4><p class="muted">Group a small unit of related content behind a themed, role-colored frame — the default building block for slides, feature grids, and explainers.</p>
+    <h4>Example usage</h4><ul><li><code>kind:'agent' + slot eyebrow 'Now · assembled agent' + h3 + ul  (contrast card)</code></li><li><code>variant:'row' kind:'human' + slot lead '1' + p  (numbered takeaway)</code></li></ul>
+    <h4>Anti-patterns</h4><ul><li class="anti">Hardcoding a brand color instead of setting kind + binding --role-color-*</li><li class="anti">Putting interactive controls in a card without their own semantics</li><li class="anti">Using it as a data table (use a table/compare-panel)</li></ul>
+    <h4>Accessibility</h4><ul><li>APG pattern: <code>non-interactive: presentational container (WAI-ARIA APG has no widget pattern; if the card is a meaningful region, the consumer adds role=group + aria-labelledby pointing at its heading)</code></li><li>ARIA role: <code>none (styled container; consumer may add region semantics)</code></li><li class="muted">The card is a visual grouping; slotted headings/text carry the semantics. Accent/tint is decorative.</li></ul>
+  </div>
+  </section>
+</div>
+<footer><div class="wrap">
+    <span>@plexusone/components — one component, every brand.</span>
+    <span>·</span>
+    <span>Pages generated from <code class="mono">contracts/*.json</code> by <code class="mono">gallery/build.mjs</code>.</span>
+  </div></footer>
+
+<script type="application/json" id="ex-data">{"preview":{"attrs":{"kind":"agent"},"html":"<span slot='eyebrow'>Now · the assembled agent</span><h3>Assembled at runtime</h3><p>Picks its tool chain live, one call at a time — across services it was never registered with.</p>"},"examples":[{"title":"Contrast cards — then vs now","note":"Slot-based: the card themes the frame + eyebrow; you slot the heading, text, and list. `kind` drives the accent, tint, and glow via the shared --role-color-<kind>.","tag":"pds-card","layout":"grid","cols":2,"items":[{"attrs":{"kind":"workload"},"html":"<span slot='eyebrow'>Then · the written client</span><h3>Authored &amp; registered</h3><ul><li>Developer <strong>writes</strong> the client by hand</li><li><strong>Registered once</strong> — client_id + secret</li><li>Talks to a known, fixed set of services</li><li>Permissions declared at build time</li></ul>"},{"attrs":{"kind":"agent"},"html":"<span slot='eyebrow'>Now · the assembled agent</span><h3>Assembled at runtime</h3><ul><li>Picks its tool chain live, one call at a time</li><li>Meets services it was <strong>never registered with</strong></li><li>Spans orgs, clouds &amp; identity domains</li><li>Authority defined by <strong>mission</strong>, not scope</li></ul>"}]},{"title":"Row variant — numbered takeaways","note":"The `row` variant places a lead element (slot='lead', here a number) beside the body.","tag":"pds-card","layout":"grid","cols":1,"items":[{"attrs":{"kind":"human","variant":"row"},"html":"<span slot='lead'>1</span><p><strong>Clients get server-grade identity.</strong> Cryptographic, self-published, portable — no registration, no shared secret.</p>"},{"attrs":{"kind":"agent","variant":"row"},"html":"<span slot='lead'>2</span><p><strong>Proof-of-possession, not bearer.</strong> Every token bound; every request signed. Leaked ≠ compromised.</p>"},{"attrs":{"kind":"workload","variant":"row"},"html":"<span slot='lead'>3</span><p><strong>Mission &gt; scope.</strong> Bounded intent with wide, cross-service reach and a built-in oversight dial.</p>"}]}]}</script>
+<script type="module">
+  import '../lit/pds-card.js';
+  const ex = JSON.parse(document.getElementById('ex-data').textContent);
+  ex.examples.forEach((e, i) => {
+    if (e.items) {
+      e.items.forEach((it, j) => {
+        const el = document.querySelector('[data-ex="' + i + '"][data-item="' + j + '"]');
+        if (el) el.data = it.data;
+      });
+    } else {
+      const el = document.querySelector('[data-ex="' + i + '"]');
+      if (el) el.data = e.data;
+    }
+  });
+</script>
+<script src="../assets/gallery.js"></script>
+</body>
+</html>

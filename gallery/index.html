@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>plexus/components — one component, every brand</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/brands.css" />
+<link rel="stylesheet" href="assets/gallery.css" />
+</head>
+<body>
+<div class="topbar">
+  <a class="brandmark" href="index.html">plexus<span class="dot">/</span>components</a>
+  <div class="spacer"></div>
+  <div class="brandswitch"><span class="lbl">Brand</span></div>
+</div>
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Design System · Components</div>
+    <h1>One component.<br />Every brand.</h1>
+    <p class="lead">A brand-neutral component library. Each component commits only to its data shape and a token contract — no colors, no brand. Every design system skins the same implementation. Flip the brand switcher above and watch the whole page — chrome and components — reskin live.</p>
+    <p class="now-brand">Now showing: <b data-now-brand>AIStandards.io</b> · try PlexusOne and ProductBuildersHQ (light) in the switcher.</p>
+  </header>
+
+  <section class="block">
+    <h2 class="sec">Components</h2>
+    <div class="cards">
+    <a class="card" href="components/card.html">
+      <div class="preview"><pds-card kind="agent"><span slot='eyebrow'>Now · the assembled agent</span><h3>Assembled at runtime</h3><p>Picks its tool chain live, one call at a time — across services it was never registered with.</p></pds-card></div>
+      <div class="meta">
+        <div class="cat">layout</div>
+        <h3>Card</h3>
+        <p>A themed content container — the workhorse 'glow/tinted card'.</p>
+        <div class="tags"><span class="tag-pill">layout</span><span class="tag-pill">container</span><span class="tag-pill">card</span></div>
+      </div>
+    </a>
+    <a class="card" href="components/compare-panel.html">
+      <div class="preview"><pds-compare-panel data-preview="compare-panel" style="display:block;height:150px;width:100%"></pds-compare-panel></div>
+      <div class="meta">
+        <div class="cat">data-display</div>
+        <h3>Compare Panel</h3>
+        <p>A side-by-side comparison of two or more columns, each a titled list of statements (optionally key/value rows) — e.g.</p>
+        <div class="tags"><span class="tag-pill">comparison</span><span class="tag-pill">data-display</span><span class="tag-pill">table</span></div>
+      </div>
+    </a>
+    <a class="card" href="components/identity-badge.html">
+      <div class="preview"><pds-identity-badge data-preview="identity-badge"></pds-identity-badge></div>
+      <div class="meta">
+        <div class="cat">identity</div>
+        <h3>Identity Badge</h3>
+        <p>A compact, verifiable identity chip for an AAuth principal — an agent, human, or workload — showing its identifier (e.g.</p>
+        <div class="tags"><span class="tag-pill">identity</span><span class="tag-pill">auth</span><span class="tag-pill">status</span><span class="tag-pill">badge</span></div>
+      </div>
+    </a>
+    <a class="card" href="components/sequence-diagram.html">
+      <div class="preview"><pds-sequence-diagram data-preview="sequence-diagram" style="display:block;height:156px;width:100%"></pds-sequence-diagram></div>
+      <div class="meta">
+        <div class="cat">diagram</div>
+        <h3>Sequence Diagram</h3>
+        <p>A UML-style protocol sequence diagram: vertical actor lifelines (left to right in declaration order) with ordered messages between them, colored by an open 'role' vocabulary.</p>
+        <div class="tags"><span class="tag-pill">protocol</span><span class="tag-pill">flow</span><span class="tag-pill">diagram</span></div>
+      </div>
+    </a>
+    <a class="card" href="components/system-diagram.html">
+      <div class="preview"><pds-system-diagram data-preview="system-diagram" style="display:block;height:150px;width:100%"></pds-system-diagram></div>
+      <div class="meta">
+        <div class="cat">diagram</div>
+        <h3>System Diagram</h3>
+        <p>A node/edge architecture diagram: labeled boxes (nodes) at author-provided coordinates in a viewBox, connected by edges that auto-clip to node borders with arrowheads.</p>
+        <div class="tags"><span class="tag-pill">architecture</span><span class="tag-pill">diagram</span><span class="tag-pill">system</span></div>
+      </div>
+    </a>
+    <a class="card" href="components/section-divider.html">
+      <div class="preview"><pds-section-divider data-preview="section-divider" style="display:block;height:150px;width:100%"></pds-section-divider></div>
+      <div class="meta">
+        <div class="cat">layout</div>
+        <h3>Section Divider</h3>
+        <p>A slide/section title marker: a large index number, a heading, and an optional lead line.</p>
+        <div class="tags"><span class="tag-pill">layout</span><span class="tag-pill">section</span><span class="tag-pill">heading</span></div>
+      </div>
+    </a>
+    <a class="card" href="components/stepper.html">
+      <div class="preview"><pds-stepper data-preview="stepper" style="display:block;height:130px;width:100%"></pds-stepper></div>
+      <div class="meta">
+        <div class="cat">navigation</div>
+        <h3>Stepper</h3>
+        <p>A presentational sequence of stages/steps connected by arrows — e.g.</p>
+        <div class="tags"><span class="tag-pill">process</span><span class="tag-pill">lifecycle</span><span class="tag-pill">steps</span><span class="tag-pill">navigation</span></div>
+      </div>
+    </a>
+    <a class="card" href="components/legend.html">
+      <div class="preview"><pds-legend data-preview="legend" style="display:block;height:90px;width:100%"></pds-legend></div>
+      <div class="meta">
+        <div class="cat">data-display</div>
+        <h3>Legend</h3>
+        <p>A compact key: colored swatches paired with labels — e.g.</p>
+        <div class="tags"><span class="tag-pill">legend</span><span class="tag-pill">key</span><span class="tag-pill">data-display</span></div>
+      </div>
+    </a>
+    <a class="card" href="components/cover.html">
+      <div class="preview"><pds-cover align="center" style="--cover-title-size:24px;--cover-pad:18px"><span slot='wordmark'>AIStandards.io</span><h1>Identity for every HTTP client.</h1><p>An identity the web can verify.</p></pds-cover></div>
+      <div class="meta">
+        <div class="cat">layout</div>
+        <h3>Cover</h3>
+        <p>A title/closing hero layout.</p>
+        <div class="tags"><span class="tag-pill">layout</span><span class="tag-pill">hero</span><span class="tag-pill">cover</span><span class="tag-pill">title</span></div>
+      </div>
+    </a>
+    </div>
+  </section>
+</div>
+<footer><div class="wrap">
+    <span>@plexusone/components — one component, every brand.</span>
+    <span>·</span>
+    <span>Pages generated from <code class="mono">contracts/*.json</code> by <code class="mono">gallery/build.mjs</code>.</span>
+  </div></footer>
+
+<script type="application/json" id="preview-data">{"compare-panel":{"columns":[{"title":"OAuth Scope","kind":"workload","items":[{"label":"What","value":"Standing permission"},{"label":"Lifetime","value":"Until the token expires"}]},{"title":"AAuth Mission","kind":"agent","items":[{"label":"What","value":"Bounded objective"},{"label":"Lifetime","value":"Scoped to the goal"}]}]},"identity-badge":{"identifier":"aauth:billing@acme.example","label":"Billing Agent","kind":"agent","status":"verified","fingerprint":"SHA256:aB3d…9f21","variant":"card"},"sequence-diagram":{"actors":[{"id":"agent","label":"Agent","role":"agent"},{"id":"resource","label":"Resource","role":"workload"},{"id":"provider","label":"Provider","role":"agent"}],"messages":[{"from":"agent","to":"resource","label":"Signed request","role":"agent"},{"from":"resource","to":"provider","label":"Fetch keys","role":"muted","dashed":true},{"from":"resource","to":"agent","label":"200 OK","role":"workload"}]},"system-diagram":{"viewBox":"0 0 1140 380","nodes":[{"id":"human","label":"Human","role":"human","x":40,"y":150,"w":170,"h":84},{"id":"agent","label":"Agent","role":"agent","x":300,"y":150,"w":180,"h":84},{"id":"resource","label":"Resource","role":"workload","x":940,"y":150,"w":170,"h":84}],"edges":[{"from":"human","to":"agent","label":"delegates"},{"from":"agent","to":"resource","label":"signed request"}]},"section-divider":{"number":"01","title":"The Shift","lead":"Why the ground moved under OAuth.","kind":"agent"},"stepper":{"stages":[{"label":"Proposed","role":"muted"},{"label":"Approved","role":"human"},{"label":"Active","role":"agent"},{"label":"Complete","role":"success"}]},"legend":{"prefix":"Identity","items":[{"label":"Human","role":"human"},{"label":"Agent","role":"agent"},{"label":"Service","role":"workload"}]}}</script>
+<script type="module">
+  import './lit/pds-card.js';
+  import './lit/pds-compare-panel.js';
+  import './lit/pds-identity-badge.js';
+  import './lit/pds-sequence-diagram.js';
+  import './lit/pds-system-diagram.js';
+  import './lit/pds-section-divider.js';
+  import './lit/pds-stepper.js';
+  import './lit/pds-legend.js';
+  import './lit/pds-cover.js';
+  const pv = JSON.parse(document.getElementById('preview-data').textContent);
+  Object.keys(pv).forEach((id) => {
+    const el = document.querySelector('[data-preview="' + id + '"]');
+    if (el) el.data = pv[id];
+  });
+</script>
+<script src="assets/gallery.js"></script>
+</body>
+</html>

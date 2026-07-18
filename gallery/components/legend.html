@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Legend — plexus/components</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/brands.css" />
+<link rel="stylesheet" href="../assets/gallery.css" />
+</head>
+<body>
+<div class="topbar">
+  <a class="brandmark" href="../index.html">plexus<span class="dot">/</span>components</a>
+  <div class="spacer"></div>
+  <div class="brandswitch"><span class="lbl">Brand</span></div>
+</div>
+<div class="wrap">
+  <div class="page-head">
+    <div class="cat">data-display</div>
+    <h1>Legend</h1>
+    <p class="desc">A compact key: colored swatches paired with labels — e.g. the identity color key (human / agent / workload) or a diagram legend. Data-driven. Each swatch reads the shared --role-color-&lt;role&gt;. Structural surfaces use --legend-* tokens. No brand tokens. Realized as the Lit Web Component lit/pds-legend.js.</p>
+  </div>
+
+  <section class="block">
+    <h2 class="sec">Live examples — <span data-now-brand>AIStandards.io</span></h2>
+    <div class="example">
+      <div class="ex-head"><h3>Identity color key</h3><p>Each swatch reads the shared --role-color-&lt;role&gt;; labels carry the meaning (never color alone).</p></div>
+      <div class="canvas stage">
+        <pds-legend data-ex="0" style="display:block;height:60px;width:100%"></pds-legend>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2 class="sec">API</h2>
+    <div class="spec"><div class="cap">Props</div><table>
+    <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+    <tbody><tr>
+      <td><span class="name">prefix</span></td>
+      <td><code>string</code></td>
+      <td class="muted">Optional dim lead-in text (e.g. &quot;Identity&quot;).</td>
+    </tr><tr>
+      <td><span class="name">items</span><span class="req">req</span></td>
+      <td><code>array</code></td>
+      <td class="muted">The keys. Each: { label: string, role?: string (open → --role-color-&lt;role&gt;) }.</td>
+    </tr><tr>
+      <td><span class="name">label</span></td>
+      <td><code>string</code></td>
+      <td class="muted">Accessible name for the legend.</td>
+    </tr></tbody></table></div>
+    <div class="spec"><div class="cap">Variants</div><table>
+    <thead><tr><th>Variant</th><th>Description</th></tr></thead>
+    <tbody><tr>
+      <td><span class="name">default</span> <span class="muted">(default)</span></td>
+      <td class="muted">Inline wrapping row of swatch + label.</td>
+    </tr></tbody></table></div>
+    <div class="spec"><div class="cap">States</div><table>
+    <thead><tr><th>State</th><th>Description</th></tr></thead>
+    <tbody><tr>
+      <td><span class="name">default</span></td>
+      <td class="muted">Static.</td>
+    </tr></tbody></table></div>
+    <div class="spec"><div class="cap">Theming contract — prefix <code>--legend-*</code></div>
+    <table><thead><tr><th>CSS property</th><th>Semantic</th><th>Notes</th></tr></thead>
+    <tbody><tr>
+      <td><code>--role-color-&lt;role&gt;</code><span class="shared">shared</span></td>
+      <td class="muted">role-color</td>
+      <td class="muted">SHARED. Swatch color for an item's role.</td>
+    </tr><tr>
+      <td><code>--legend-gap</code></td>
+      <td class="muted">spacing</td>
+      <td class="muted">Gap between items.</td>
+    </tr><tr>
+      <td><code>--legend-size</code></td>
+      <td class="muted">type</td>
+      <td class="muted">Font size.</td>
+    </tr><tr>
+      <td><code>--legend-label-color</code></td>
+      <td class="muted">label</td>
+      <td class="muted">Label text color.</td>
+    </tr><tr>
+      <td><code>--legend-prefix-color</code></td>
+      <td class="muted">text</td>
+      <td class="muted">Prefix text color.</td>
+    </tr></tbody></table>
+    <div class="cap" style="border-top:1px solid var(--line);border-bottom:none;text-transform:none;letter-spacing:0;color:var(--text-muted);font-family:var(--font-sans)">SHARED --role-color-&lt;role&gt; per swatch; component-local --legend-* for layout/text. Set on :root to inherit into the shadow DOM.</div></div>
+  </section>
+
+  <section class="block">
+    <h2 class="sec">Usage</h2>
+    <div class="usage">
+    <h4>Intent</h4><p class="muted">Explain what the colors in a diagram or deck mean — the identity/role key.</p>
+    <h4>Example usage</h4><ul><li><code>prefix:'Identity' items:[{label:'Human / Principal',role:'human'},{label:'Agent',role:'agent'},{label:'Service',role:'workload'}]</code></li></ul>
+    <h4>Anti-patterns</h4><ul><li class="anti">Conveying the key by color only (labels are required)</li><li class="anti">Hardcoding swatch colors instead of role</li></ul>
+    <h4>Accessibility</h4><ul><li>APG pattern: <code>non-interactive: labeled list (role=list of role=listitem swatch+label pairs)</code></li><li>ARIA role: <code>list</code></li><li>Requires: label / aria-label</li><li class="muted">Each item's label carries the meaning; the swatch color is decorative.</li></ul>
+  </div>
+  </section>
+</div>
+<footer><div class="wrap">
+    <span>@plexusone/components — one component, every brand.</span>
+    <span>·</span>
+    <span>Pages generated from <code class="mono">contracts/*.json</code> by <code class="mono">gallery/build.mjs</code>.</span>
+  </div></footer>
+
+<script type="application/json" id="ex-data">{"preview":{"height":90,"data":{"prefix":"Identity","items":[{"label":"Human","role":"human"},{"label":"Agent","role":"agent"},{"label":"Service","role":"workload"}]}},"examples":[{"title":"Identity color key","note":"Each swatch reads the shared --role-color-<role>; labels carry the meaning (never color alone).","tag":"pds-legend","height":60,"data":{"prefix":"Identity","items":[{"label":"Human / Principal","role":"human"},{"label":"Agent / LLM workload","role":"agent"},{"label":"Deterministic service","role":"workload"},{"label":"Verified","role":"success"}]}}]}</script>
+<script type="module">
+  import '../lit/pds-legend.js';
+  const ex = JSON.parse(document.getElementById('ex-data').textContent);
+  ex.examples.forEach((e, i) => {
+    if (e.items) {
+      e.items.forEach((it, j) => {
+        const el = document.querySelector('[data-ex="' + i + '"][data-item="' + j + '"]');
+        if (el) el.data = it.data;
+      });
+    } else {
+      const el = document.querySelector('[data-ex="' + i + '"]');
+      if (el) el.data = e.data;
+    }
+  });
+</script>
+<script src="../assets/gallery.js"></script>
+</body>
+</html>

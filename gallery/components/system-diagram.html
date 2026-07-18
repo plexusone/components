@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>System Diagram — plexus/components</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/brands.css" />
+<link rel="stylesheet" href="../assets/gallery.css" />
+</head>
+<body>
+<div class="topbar">
+  <a class="brandmark" href="../index.html">plexus<span class="dot">/</span>components</a>
+  <div class="spacer"></div>
+  <div class="brandswitch"><span class="lbl">Brand</span></div>
+</div>
+<div class="wrap">
+  <div class="page-head">
+    <div class="cat">diagram</div>
+    <h1>System Diagram</h1>
+    <p class="desc">A node/edge architecture diagram: labeled boxes (nodes) at author-provided coordinates in a viewBox, connected by edges that auto-clip to node borders with arrowheads. Data-driven. Node color reads the shared --role-color-&lt;role&gt;. Structural surfaces use --sys-* tokens. No brand tokens. Colors are applied via CSS style (SVG presentation attributes don't accept var()/color-mix()). Realized as the Lit Web Component lit/pds-system-diagram.js.</p>
+  </div>
+
+  <section class="block">
+    <h2 class="sec">Live examples — <span data-now-brand>AIStandards.io</span></h2>
+    <div class="example">
+      <div class="ex-head"><h3>The Participants</h3><p>Nodes at author-provided coordinates; edges auto-clip to the node borders with arrowheads. Node color reads the shared --role-color-&lt;role&gt;.</p></div>
+      <div class="canvas stage">
+        <pds-system-diagram data-ex="0" style="display:block;height:380px;width:100%"></pds-system-diagram>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2 class="sec">API</h2>
+    <div class="spec"><div class="cap">Props</div><table>
+    <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+    <tbody><tr>
+      <td><span class="name">viewBox</span></td>
+      <td><code>string</code> <span class="muted">= 0 0 1140 400</span></td>
+      <td class="muted">SVG viewBox — the coordinate space nodes are positioned in.</td>
+    </tr><tr>
+      <td><span class="name">nodes</span><span class="req">req</span></td>
+      <td><code>array</code></td>
+      <td class="muted">Boxes. Each: { id: string, label: string, sublabel?: string, role?: string (open → color), x, y, w, h: number, dashed?: boolean }.</td>
+    </tr><tr>
+      <td><span class="name">edges</span><span class="req">req</span></td>
+      <td><code>array</code></td>
+      <td class="muted">Connections. Each: { from: nodeId, to: nodeId, label?: string, dashed?: boolean }. Auto-clipped to the node borders with an arrowhead.</td>
+    </tr><tr>
+      <td><span class="name">label</span></td>
+      <td><code>string</code></td>
+      <td class="muted">aria-label describing the diagram.</td>
+    </tr></tbody></table></div>
+    <div class="spec"><div class="cap">Variants</div><table>
+    <thead><tr><th>Variant</th><th>Description</th></tr></thead>
+    <tbody><tr>
+      <td><span class="name">default</span> <span class="muted">(default)</span></td>
+      <td class="muted">Explicit-coordinate node/edge SVG.</td>
+    </tr></tbody></table></div>
+    <div class="spec"><div class="cap">States</div><table>
+    <thead><tr><th>State</th><th>Description</th></tr></thead>
+    <tbody><tr>
+      <td><span class="name">default</span></td>
+      <td class="muted">Static SVG.</td>
+    </tr></tbody></table></div>
+    <div class="spec"><div class="cap">Theming contract — prefix <code>--sys-*</code></div>
+    <table><thead><tr><th>CSS property</th><th>Semantic</th><th>Notes</th></tr></thead>
+    <tbody><tr>
+      <td><code>--role-color-&lt;role&gt;</code><span class="shared">shared</span></td>
+      <td class="muted">role-color</td>
+      <td class="muted">SHARED. Node fill tint + stroke + label color.</td>
+    </tr><tr>
+      <td><code>--sys-edge-color</code></td>
+      <td class="muted">border</td>
+      <td class="muted">Edge line + arrowhead color.</td>
+    </tr><tr>
+      <td><code>--sys-edge-label-color</code></td>
+      <td class="muted">label</td>
+      <td class="muted">Edge label color.</td>
+    </tr><tr>
+      <td><code>--sys-sublabel-color</code></td>
+      <td class="muted">text</td>
+      <td class="muted">Node sublabel color.</td>
+    </tr></tbody></table>
+    <div class="cap" style="border-top:1px solid var(--line);border-bottom:none;text-transform:none;letter-spacing:0;color:var(--text-muted);font-family:var(--font-sans)">SHARED --role-color-&lt;role&gt; per node; component-local --sys-* for edges/sublabels. Set on :root to inherit into the shadow DOM (incl. the SVG).</div></div>
+  </section>
+
+  <section class="block">
+    <h2 class="sec">Usage</h2>
+    <div class="usage">
+    <h4>Intent</h4><p class="muted">Show the participants of a system and the relationships/flows between them — an architecture or entity map.</p>
+    <h4>Example usage</h4><ul><li><code>nodes:[{id:'agent',label:'Agent',sublabel:'aauth:bot@x',role:'agent',x:300,y:160,w:180,h:84}] edges:[{from:'human',to:'agent',label:'delegates'}]</code></li></ul>
+    <h4>Anti-patterns</h4><ul><li class="anti">Encoding the diagram as raw SVG instead of nodes/edges data</li><li class="anti">Hardcoding node colors instead of role</li><li class="anti">More than ~7 nodes at 1140-wide (cramped)</li></ul>
+    <h4>Accessibility</h4><ul><li>APG pattern: <code>non-interactive: labeled image (role=img + aria-label; nodes/edges are not independently readable, so provide a descriptive label or adjacent prose)</code></li><li>ARIA role: <code>img</code></li><li>Requires: aria-label (summarizing the system)</li><li class="muted">Provide an aria-label naming the participants and their relationships; consider adjacent prose for complex diagrams.</li></ul>
+  </div>
+  </section>
+</div>
+<footer><div class="wrap">
+    <span>@plexusone/components — one component, every brand.</span>
+    <span>·</span>
+    <span>Pages generated from <code class="mono">contracts/*.json</code> by <code class="mono">gallery/build.mjs</code>.</span>
+  </div></footer>
+
+<script type="application/json" id="ex-data">{"preview":{"height":150,"data":{"viewBox":"0 0 1140 380","nodes":[{"id":"human","label":"Human","role":"human","x":40,"y":150,"w":170,"h":84},{"id":"agent","label":"Agent","role":"agent","x":300,"y":150,"w":180,"h":84},{"id":"resource","label":"Resource","role":"workload","x":940,"y":150,"w":170,"h":84}],"edges":[{"from":"human","to":"agent","label":"delegates"},{"from":"agent","to":"resource","label":"signed request"}]}},"examples":[{"title":"The Participants","note":"Nodes at author-provided coordinates; edges auto-clip to the node borders with arrowheads. Node color reads the shared --role-color-<role>.","tag":"pds-system-diagram","height":380,"data":{"viewBox":"0 0 1140 380","label":"AAuth participants: human, agent + provider, person server, access server, resource","nodes":[{"id":"human","label":"Human","sublabel":"principal","role":"human","x":40,"y":150,"w":170,"h":84},{"id":"provider","label":"Agent Provider","sublabel":"issues identity · JWKS","role":"agent","x":300,"y":30,"w":180,"h":72},{"id":"agent","label":"Agent","sublabel":"aauth:bot@example.com","role":"agent","x":300,"y":150,"w":180,"h":84},{"id":"personserver","label":"Person Server","sublabel":"speaks for the human","role":"workload","x":660,"y":30,"w":190,"h":84},{"id":"accessserver","label":"Access Server","sublabel":"federates across domains","role":"workload","x":660,"y":270,"w":190,"h":84,"dashed":true},{"id":"resource","label":"Resource","sublabel":"protected API","role":"workload","x":940,"y":150,"w":170,"h":84}],"edges":[{"from":"human","to":"agent","label":"delegates"},{"from":"agent","to":"provider"},{"from":"agent","to":"personserver","label":"token exchange"},{"from":"agent","to":"resource","label":"signed request"},{"from":"personserver","to":"accessserver","dashed":true},{"from":"accessserver","to":"resource","label":"grants"}]}}]}</script>
+<script type="module">
+  import '../lit/pds-system-diagram.js';
+  const ex = JSON.parse(document.getElementById('ex-data').textContent);
+  ex.examples.forEach((e, i) => {
+    if (e.items) {
+      e.items.forEach((it, j) => {
+        const el = document.querySelector('[data-ex="' + i + '"][data-item="' + j + '"]');
+        if (el) el.data = it.data;
+      });
+    } else {
+      const el = document.querySelector('[data-ex="' + i + '"]');
+      if (el) el.data = e.data;
+    }
+  });
+</script>
+<script src="../assets/gallery.js"></script>
+</body>
+</html>

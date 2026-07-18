@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Compare Panel — plexus/components</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/brands.css" />
+<link rel="stylesheet" href="../assets/gallery.css" />
+</head>
+<body>
+<div class="topbar">
+  <a class="brandmark" href="../index.html">plexus<span class="dot">/</span>components</a>
+  <div class="spacer"></div>
+  <div class="brandswitch"><span class="lbl">Brand</span></div>
+</div>
+<div class="wrap">
+  <div class="page-head">
+    <div class="cat">data-display</div>
+    <h1>Compare Panel</h1>
+    <p class="desc">A side-by-side comparison of two or more columns, each a titled list of statements (optionally key/value rows) — e.g. OAuth scope vs AAuth mission. Data-driven. Each column's accent reads the shared --role-color-&lt;kind&gt;. Structural surfaces use --cmp-* tokens. No brand tokens. Realized as the Lit Web Component lit/pds-compare-panel.js.</p>
+  </div>
+
+  <section class="block">
+    <h2 class="sec">Live examples — <span data-now-brand>AIStandards.io</span></h2>
+    <div class="example">
+      <div class="ex-head"><h3>Scope vs Mission — the thesis</h3><p>Each column's accent reads the shared --role-color-&lt;kind&gt;. Rows are optional key/value pairs.</p></div>
+      <div class="canvas stage">
+        <pds-compare-panel data-ex="0" style="display:block;height:470px;width:100%"></pds-compare-panel>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2 class="sec">API</h2>
+    <div class="spec"><div class="cap">Props</div><table>
+    <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+    <tbody><tr>
+      <td><span class="name">eyebrow</span></td>
+      <td><code>string</code></td>
+      <td class="muted">Optional mono kicker line above the heading.</td>
+    </tr><tr>
+      <td><span class="name">heading</span></td>
+      <td><code>string</code></td>
+      <td class="muted">Optional heading above the columns.</td>
+    </tr><tr>
+      <td><span class="name">subhead</span></td>
+      <td><code>string</code></td>
+      <td class="muted">Optional muted one-line description under the heading.</td>
+    </tr><tr>
+      <td><span class="name">columns</span><span class="req">req</span></td>
+      <td><code>array</code></td>
+      <td class="muted">The columns, left to right. Each: { title: string, kind?: string (open role → accent), items: [{ label?: string, value: string }] }. A row with no label is a plain statement.</td>
+    </tr><tr>
+      <td><span class="name">footnote</span></td>
+      <td><code>string</code></td>
+      <td class="muted">Optional caption below the columns.</td>
+    </tr><tr>
+      <td><span class="name">label</span></td>
+      <td><code>string</code></td>
+      <td class="muted">Accessible name for the comparison group.</td>
+    </tr></tbody></table></div>
+    <div class="spec"><div class="cap">Variants</div><table>
+    <thead><tr><th>Variant</th><th>Description</th></tr></thead>
+    <tbody><tr>
+      <td><span class="name">default</span> <span class="muted">(default)</span></td>
+      <td class="muted">Equal-width columns.</td>
+    </tr></tbody></table></div>
+    <div class="spec"><div class="cap">States</div><table>
+    <thead><tr><th>State</th><th>Description</th></tr></thead>
+    <tbody><tr>
+      <td><span class="name">default</span></td>
+      <td class="muted">Static.</td>
+    </tr></tbody></table></div>
+    <div class="spec"><div class="cap">Theming contract — prefix <code>--cmp-*</code></div>
+    <table><thead><tr><th>CSS property</th><th>Semantic</th><th>Notes</th></tr></thead>
+    <tbody><tr>
+      <td><code>--role-color-&lt;kind&gt;</code><span class="shared">shared</span></td>
+      <td class="muted">role-color</td>
+      <td class="muted">SHARED. Per-column accent (heading, border, tint).</td>
+    </tr><tr>
+      <td><code>--cmp-border</code></td>
+      <td class="muted">border</td>
+      <td class="muted">Column border.</td>
+    </tr><tr>
+      <td><code>--cmp-bg</code></td>
+      <td class="muted">surface</td>
+      <td class="muted">Column background tint.</td>
+    </tr><tr>
+      <td><code>--cmp-divider</code></td>
+      <td class="muted">border</td>
+      <td class="muted">Row separator.</td>
+    </tr><tr>
+      <td><code>--cmp-key-color</code></td>
+      <td class="muted">label</td>
+      <td class="muted">Row label (key) color.</td>
+    </tr><tr>
+      <td><code>--cmp-value-color</code></td>
+      <td class="muted">text</td>
+      <td class="muted">Row value color.</td>
+    </tr></tbody></table>
+    <div class="cap" style="border-top:1px solid var(--line);border-bottom:none;text-transform:none;letter-spacing:0;color:var(--text-muted);font-family:var(--font-sans)">SHARED --role-color-&lt;kind&gt; per column accent (heading, border, tint). Component-local --cmp-* for structural surfaces. Set on :root to inherit into the shadow DOM.</div></div>
+  </section>
+
+  <section class="block">
+    <h2 class="sec">Usage</h2>
+    <div class="usage">
+    <h4>Intent</h4><p class="muted">Contrast two (or more) approaches point by point — the deck's OAuth-vs-AAuth thesis, feature comparisons, before/after.</p>
+    <h4>Example usage</h4><ul><li><code>columns:[{title:'OAuth Scope',kind:'workload',items:[{label:'What',value:'Standing permission'}]},{title:'AAuth Mission',kind:'agent',items:[{label:'What',value:'Bounded objective'}]}]</code></li></ul>
+    <h4>Anti-patterns</h4><ul><li class="anti">More than ~4 columns (cramped)</li><li class="anti">Hardcoding column colors instead of kind + --role-color-*</li><li class="anti">Using it for a single list (use cards)</li></ul>
+    <h4>Accessibility</h4><ul><li>APG pattern: <code>non-interactive: labeled comparison group (role=group + aria-label). For richer semantics a real table or per-column description list is a future enhancement.</code></li><li>ARIA role: <code>group</code></li><li>Requires: label / aria-label naming the comparison</li><li class="muted">Column headings and row labels carry the structure; provide a meaningful `label`. Accent/tint is decorative.</li></ul>
+  </div>
+  </section>
+</div>
+<footer><div class="wrap">
+    <span>@plexusone/components — one component, every brand.</span>
+    <span>·</span>
+    <span>Pages generated from <code class="mono">contracts/*.json</code> by <code class="mono">gallery/build.mjs</code>.</span>
+  </div></footer>
+
+<script type="application/json" id="ex-data">{"preview":{"height":150,"data":{"columns":[{"title":"OAuth Scope","kind":"workload","items":[{"label":"What","value":"Standing permission"},{"label":"Lifetime","value":"Until the token expires"}]},{"title":"AAuth Mission","kind":"agent","items":[{"label":"What","value":"Bounded objective"},{"label":"Lifetime","value":"Scoped to the goal"}]}]}},"examples":[{"title":"Scope vs Mission — the thesis","note":"Each column's accent reads the shared --role-color-<kind>. Rows are optional key/value pairs.","tag":"pds-compare-panel","height":470,"data":{"eyebrow":"Why OAuth Breaks · the core idea","heading":"Scope is permission. Mission is intent.","footnote":"Agents need wide, cross-service authority — bounded by intent and duration, not a permanent, reason-free grant.","columns":[{"title":"OAuth Scope","kind":"workload","items":[{"label":"What it is","value":"A static grant of standing permission"},{"label":"Granularity","value":"mail.read — flat, coarse, permanent"},{"label":"Knows the \"why\"?","value":"No — summarizing and scraping look identical"},{"label":"Lifetime","value":"Until the token expires — reason-free"},{"label":"Breadth","value":"Every added service = another standing grant to leak"}]},{"title":"AAuth Mission","kind":"agent","items":[{"label":"What it is","value":"A bounded objective the agent may pursue"},{"label":"Granularity","value":"Per-call intent inside the mission envelope"},{"label":"Knows the \"why\"?","value":"Yes — policy can distinguish uses of a resource"},{"label":"Lifetime","value":"Scoped to the mission: proposed → active → complete"},{"label":"Breadth","value":"Wide reach, one goal — bounded by the mission"}]}]}}]}</script>
+<script type="module">
+  import '../lit/pds-compare-panel.js';
+  const ex = JSON.parse(document.getElementById('ex-data').textContent);
+  ex.examples.forEach((e, i) => {
+    if (e.items) {
+      e.items.forEach((it, j) => {
+        const el = document.querySelector('[data-ex="' + i + '"][data-item="' + j + '"]');
+        if (el) el.data = it.data;
+      });
+    } else {
+      const el = document.querySelector('[data-ex="' + i + '"]');
+      if (el) el.data = e.data;
+    }
+  });
+</script>
+<script src="../assets/gallery.js"></script>
+</body>
+</html>
