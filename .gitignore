@@ -1,0 +1,8 @@
+# MkDocs build output
+/site/
+
+# Generated interactive gallery (regenerate with: node gallery/build.mjs).
+# The source lives in gallery/ + contracts/ + lit/; docs/gallery/ is build output.
+/docs/gallery/
+
+node_modules/

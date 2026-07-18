@@ -1,0 +1,25 @@
+{
+  "name": "@plexusone/components",
+  "version": "0.1.0",
+  "description": "Shared, brand-neutral design-system components. Contracts conform to plexusone/design-system-spec; renderers (Lit Web Components) are skinned per brand via each design system's tokens.",
+  "type": "module",
+  "exports": {
+    "./lit/*": "./lit/*",
+    "./contracts/*": "./contracts/*"
+  },
+  "files": ["lit", "contracts"],
+  "scripts": {
+    "validate": "node gallery/validate.mjs",
+    "docs:build": "node gallery/build.mjs",
+    "docs:serve": "node gallery/build.mjs && mkdocs serve",
+    "docs:site": "node gallery/build.mjs && mkdocs build",
+    "demo": "python3 -m http.server 8080"
+  },
+  "peerDependencies": {
+    "lit": "^3"
+  },
+  "devDependencies": {
+    "@plexusone/design-system-spec": "*"
+  },
+  "license": "MIT"
+}
