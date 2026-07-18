@@ -1,0 +1,50 @@
+{
+  "$schema": "https://raw.githubusercontent.com/plexusone/design-system-spec/main/schema/components/component.schema.json",
+  "id": "system-diagram",
+  "name": "System Diagram",
+  "description": "A node/edge architecture diagram: labeled boxes (nodes) at author-provided coordinates in a viewBox, connected by edges that auto-clip to node borders with arrowheads. Data-driven. Node color reads the shared --role-color-<role>. Structural surfaces use --sys-* tokens. No brand tokens. Colors are applied via CSS style (SVG presentation attributes don't accept var()/color-mix()). Realized as the Lit Web Component lit/pds-system-diagram.js.",
+  "category": "diagram",
+  "variants": [
+    { "id": "default", "name": "Default", "description": "Explicit-coordinate node/edge SVG.", "isDefault": true }
+  ],
+  "states": [ { "id": "default", "description": "Static SVG." } ],
+  "props": [
+    { "name": "viewBox", "type": "string", "default": "0 0 1140 400", "description": "SVG viewBox — the coordinate space nodes are positioned in." },
+    { "name": "nodes", "type": "array", "required": true, "description": "Boxes. Each: { id: string, label: string, sublabel?: string, role?: string (open → color), x, y, w, h: number, dashed?: boolean }." },
+    { "name": "edges", "type": "array", "required": true, "description": "Connections. Each: { from: nodeId, to: nodeId, label?: string, dashed?: boolean }. Auto-clipped to the node borders with an arrowhead." },
+    { "name": "label", "type": "string", "description": "aria-label describing the diagram." }
+  ],
+  "uses": [],
+  "tokensUsed": [],
+  "themingContract": {
+    "prefix": "sys",
+    "description": "SHARED --role-color-<role> per node; component-local --sys-* for edges/sublabels. Set on :root to inherit into the shadow DOM (incl. the SVG).",
+    "tokens": [
+      { "id": "role-color-ROLE", "cssProperty": "--role-color-<role>", "semantic": "role-color", "shared": true, "defaultDark": "currentColor", "description": "SHARED. Node fill tint + stroke + label color." },
+      { "id": "sys-edge-color", "cssProperty": "--sys-edge-color", "semantic": "border", "defaultDark": "currentColor", "description": "Edge line + arrowhead color." },
+      { "id": "sys-edge-label-color", "cssProperty": "--sys-edge-label-color", "semantic": "label", "defaultDark": "currentColor", "description": "Edge label color." },
+      { "id": "sys-sublabel-color", "cssProperty": "--sys-sublabel-color", "semantic": "text", "defaultDark": "currentColor", "description": "Node sublabel color." }
+    ]
+  },
+  "accessibility": {
+    "ariaPattern": "non-interactive: labeled image (role=img + aria-label; nodes/edges are not independently readable, so provide a descriptive label or adjacent prose)",
+    "role": "img",
+    "requiredAttributes": ["aria-label (summarizing the system)"],
+    "screenReaderNotes": "Provide an aria-label naming the participants and their relationships; consider adjacent prose for complex diagrams.",
+    "focusManagement": "Non-interactive; not in the tab order."
+  },
+  "llm": {
+    "intent": "Show the participants of a system and the relationships/flows between them — an architecture or entity map.",
+    "allowedContexts": ["slides", "architecture-docs", "explainers"],
+    "forbiddenContexts": ["quantitative-charts", "dense-data-tables"],
+    "dependencies": [],
+    "exampleUsage": [
+      "nodes:[{id:'agent',label:'Agent',sublabel:'aauth:bot@x',role:'agent',x:300,y:160,w:180,h:84}] edges:[{from:'human',to:'agent',label:'delegates'}]"
+    ],
+    "antiPatterns": ["Encoding the diagram as raw SVG instead of nodes/edges data", "Hardcoding node colors instead of role", "More than ~7 nodes at 1140-wide (cramped)"],
+    "semanticMeaning": "A static map of a system's parties and their connections.",
+    "relatedElements": ["sequence-diagram", "legend"],
+    "priorityScore": 75,
+    "tags": ["architecture", "diagram", "system"]
+  }
+}

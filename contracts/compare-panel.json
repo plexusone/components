@@ -1,0 +1,60 @@
+{
+  "$schema": "https://raw.githubusercontent.com/plexusone/design-system-spec/main/schema/components/component.schema.json",
+  "id": "compare-panel",
+  "name": "Compare Panel",
+  "description": "A side-by-side comparison of two or more columns, each a titled list of statements (optionally key/value rows) — e.g. OAuth scope vs AAuth mission. Data-driven. Each column's accent reads the shared --role-color-<kind>. Structural surfaces use --cmp-* tokens. No brand tokens. Realized as the Lit Web Component lit/pds-compare-panel.js.",
+  "category": "data-display",
+  "variants": [
+    { "id": "default", "name": "Default", "description": "Equal-width columns.", "isDefault": true }
+  ],
+  "states": [
+    { "id": "default", "description": "Static." }
+  ],
+  "props": [
+    { "name": "eyebrow", "type": "string", "description": "Optional mono kicker line above the heading." },
+    { "name": "heading", "type": "string", "description": "Optional heading above the columns." },
+    { "name": "subhead", "type": "string", "description": "Optional muted one-line description under the heading." },
+    { "name": "columns", "type": "array", "required": true, "description": "The columns, left to right. Each: { title: string, kind?: string (open role → accent), items: [{ label?: string, value: string }] }. A row with no label is a plain statement." },
+    { "name": "footnote", "type": "string", "description": "Optional caption below the columns." },
+    { "name": "label", "type": "string", "description": "Accessible name for the comparison group." }
+  ],
+  "uses": [],
+  "tokensUsed": [],
+  "themingContract": {
+    "prefix": "cmp",
+    "description": "SHARED --role-color-<kind> per column accent (heading, border, tint). Component-local --cmp-* for structural surfaces. Set on :root to inherit into the shadow DOM.",
+    "tokens": [
+      { "id": "role-color-KIND", "cssProperty": "--role-color-<kind>", "semantic": "role-color", "shared": true, "defaultDark": "currentColor", "description": "SHARED. Per-column accent (heading, border, tint)." },
+      { "id": "cmp-border", "cssProperty": "--cmp-border", "semantic": "border", "defaultDark": "accent 24%", "description": "Column border." },
+      { "id": "cmp-bg", "cssProperty": "--cmp-bg", "semantic": "surface", "defaultDark": "accent 5%", "description": "Column background tint." },
+      { "id": "cmp-divider", "cssProperty": "--cmp-divider", "semantic": "border", "defaultDark": "currentColor 12%", "description": "Row separator." },
+      { "id": "cmp-key-color", "cssProperty": "--cmp-key-color", "semantic": "label", "defaultDark": "currentColor", "description": "Row label (key) color." },
+      { "id": "cmp-value-color", "cssProperty": "--cmp-value-color", "semantic": "text", "defaultDark": "currentColor", "description": "Row value color." }
+    ]
+  },
+  "accessibility": {
+    "ariaPattern": "non-interactive: labeled comparison group (role=group + aria-label). For richer semantics a real table or per-column description list is a future enhancement.",
+    "role": "group",
+    "requiredAttributes": ["label / aria-label naming the comparison"],
+    "screenReaderNotes": "Column headings and row labels carry the structure; provide a meaningful `label`. Accent/tint is decorative.",
+    "focusManagement": "Non-interactive; not in the tab order."
+  },
+  "llm": {
+    "intent": "Contrast two (or more) approaches point by point — the deck's OAuth-vs-AAuth thesis, feature comparisons, before/after.",
+    "allowedContexts": ["slides", "landing-pages", "docs", "pricing"],
+    "forbiddenContexts": ["single-column-lists", "quantitative-charts"],
+    "dependencies": [],
+    "exampleUsage": [
+      "columns:[{title:'OAuth Scope',kind:'workload',items:[{label:'What',value:'Standing permission'}]},{title:'AAuth Mission',kind:'agent',items:[{label:'What',value:'Bounded objective'}]}]"
+    ],
+    "antiPatterns": [
+      "More than ~4 columns (cramped)",
+      "Hardcoding column colors instead of kind + --role-color-*",
+      "Using it for a single list (use cards)"
+    ],
+    "semanticMeaning": "A point-by-point contrast between named alternatives.",
+    "relatedElements": ["card", "sequence-diagram"],
+    "priorityScore": 88,
+    "tags": ["comparison", "data-display", "table"]
+  }
+}

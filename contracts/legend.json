@@ -1,0 +1,122 @@
+{
+  "$schema": "https://raw.githubusercontent.com/plexusone/design-system-spec/main/schema/components/component.schema.json",
+  "id": "legend",
+  "name": "Legend",
+  "description": "A compact key: colored swatches paired with labels — e.g. the identity color key (human / agent / workload) or a diagram legend. Data-driven. Each swatch reads the shared --role-color-<role>. Structural surfaces use --legend-* tokens. No brand tokens. Realized as the Lit Web Component lit/pds-legend.js.",
+  "category": "data-display",
+  "variants": [
+    {
+      "id": "default",
+      "name": "Default",
+      "description": "Inline wrapping row of swatch + label.",
+      "isDefault": true
+    }
+  ],
+  "states": [
+    {
+      "id": "default",
+      "description": "Static."
+    }
+  ],
+  "props": [
+    {
+      "name": "prefix",
+      "type": "string",
+      "description": "Optional dim lead-in text (e.g. \"Identity\")."
+    },
+    {
+      "name": "items",
+      "type": "array",
+      "required": true,
+      "description": "The keys. Each: { label: string, role?: string (open → --role-color-<role>) }."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": "Accessible name for the legend."
+    }
+  ],
+  "uses": [],
+  "tokensUsed": [],
+  "themingContract": {
+    "prefix": "legend",
+    "description": "SHARED --role-color-<role> per swatch; component-local --legend-* for layout/text. Set on :root to inherit into the shadow DOM.",
+    "tokens": [
+      {
+        "id": "role-color-ROLE",
+        "cssProperty": "--role-color-<role>",
+        "semantic": "role-color",
+        "shared": true,
+        "defaultDark": "currentColor",
+        "description": "SHARED. Swatch color for an item's role."
+      },
+      {
+        "id": "legend-gap",
+        "cssProperty": "--legend-gap",
+        "semantic": "spacing",
+        "defaultDark": "18px",
+        "description": "Gap between items."
+      },
+      {
+        "id": "legend-size",
+        "cssProperty": "--legend-size",
+        "semantic": "type",
+        "defaultDark": "13px",
+        "description": "Font size."
+      },
+      {
+        "id": "legend-label-color",
+        "cssProperty": "--legend-label-color",
+        "semantic": "label",
+        "defaultDark": "currentColor",
+        "description": "Label text color."
+      },
+      {
+        "id": "legend-prefix-color",
+        "cssProperty": "--legend-prefix-color",
+        "semantic": "text",
+        "defaultDark": "currentColor",
+        "description": "Prefix text color."
+      }
+    ]
+  },
+  "accessibility": {
+    "ariaPattern": "non-interactive: labeled list (role=list of role=listitem swatch+label pairs)",
+    "role": "list",
+    "requiredAttributes": [
+      "label / aria-label"
+    ],
+    "screenReaderNotes": "Each item's label carries the meaning; the swatch color is decorative.",
+    "focusManagement": "Non-interactive; not in the tab order."
+  },
+  "llm": {
+    "intent": "Explain what the colors in a diagram or deck mean — the identity/role key.",
+    "allowedContexts": [
+      "slides",
+      "diagrams",
+      "docs"
+    ],
+    "forbiddenContexts": [
+      "primary-navigation"
+    ],
+    "dependencies": [],
+    "exampleUsage": [
+      "prefix:'Identity' items:[{label:'Human / Principal',role:'human'},{label:'Agent',role:'agent'},{label:'Service',role:'workload'}]"
+    ],
+    "antiPatterns": [
+      "Conveying the key by color only (labels are required)",
+      "Hardcoding swatch colors instead of role"
+    ],
+    "semanticMeaning": "A mapping from color to meaning.",
+    "relatedElements": [
+      "system-diagram",
+      "sequence-diagram"
+    ],
+    "priorityScore": 60,
+    "tags": [
+      "legend",
+      "key",
+      "data-display"
+    ]
+  }
+}

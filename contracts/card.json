@@ -1,0 +1,65 @@
+{
+  "$schema": "https://raw.githubusercontent.com/plexusone/design-system-spec/main/schema/components/component.schema.json",
+  "id": "card",
+  "name": "Card",
+  "description": "A themed content container — the workhorse 'glow/tinted card'. Slot-based: it themes a frame (tint, border, glow) plus an eyebrow kicker, and you slot arbitrary body content (heading, text, list, code). The `kind` is an OPEN role colored via the shared --role-color-<kind> contract, which drives the accent, tint, and glow. Brand- and vocabulary-neutral: no roles, colors, or brand tokens are hardcoded. Realized as the Lit Web Component lit/pds-card.js. Web-only (no Go widget yet).",
+  "category": "layout",
+  "variants": [
+    { "id": "default", "name": "Default", "description": "Stacked: eyebrow + body, vertical.", "isDefault": true },
+    { "id": "row", "name": "Row", "description": "Horizontal: a leading element (slot='lead', e.g. a number/icon) beside the body. For recap/takeaway rows." }
+  ],
+  "states": [
+    { "id": "default", "description": "Static themed container." }
+  ],
+  "slots": [
+    { "name": "default", "description": "The card body — heading(s), text, list, code. Direct children h3/p/ul/.code get sensible defaults; the page supplies richer typography." },
+    { "name": "eyebrow", "description": "Optional mono kicker line above the body, colored by the accent." },
+    { "name": "lead", "description": "Optional leading element (a big number or icon), placed above (default) or beside (row) the body." }
+  ],
+  "props": [
+    { "name": "kind", "type": "string", "description": "Open role → accent/tint/glow color via the shared --role-color-<kind>. Empty renders in currentColor." },
+    { "name": "variant", "type": "string", "default": "default", "description": "\"default\" (stacked) or \"row\" (leading element beside the body)." }
+  ],
+  "uses": [],
+  "tokensUsed": [],
+  "themingContract": {
+    "prefix": "card",
+    "description": "SHARED --role-color-<kind> for the accent (see the sequence-diagram/identity-badge contracts). Component-local structural surfaces use --card-*, all with sensible fallbacks so the card renders unthemed. Set on :root to inherit into the shadow DOM.",
+    "tokens": [
+      { "id": "role-color-KIND", "cssProperty": "--role-color-<kind>", "semantic": "role-color", "shared": true, "defaultDark": "currentColor", "description": "SHARED across components. Accent for the card's kind (drives eyebrow, tint, border, glow)." },
+      { "id": "card-radius", "cssProperty": "--card-radius", "semantic": "shape", "defaultDark": "16px", "description": "Corner radius." },
+      { "id": "card-pad", "cssProperty": "--card-pad", "semantic": "spacing", "defaultDark": "22px 24px", "description": "Inner padding." },
+      { "id": "card-bg", "cssProperty": "--card-bg", "semantic": "surface", "defaultDark": "accent tint 7%", "description": "Background fill (defaults to a tint of the accent)." },
+      { "id": "card-border", "cssProperty": "--card-border", "semantic": "border", "defaultDark": "accent 32%", "description": "Border color." },
+      { "id": "card-glow", "cssProperty": "--card-glow", "semantic": "shadow", "defaultDark": "accent glow", "description": "Box-shadow glow." },
+      { "id": "card-heading", "cssProperty": "--card-heading", "semantic": "heading", "defaultDark": "currentColor", "description": "Slotted h3 color." },
+      { "id": "card-fg", "cssProperty": "--card-fg", "semantic": "text", "defaultDark": "inherit", "description": "Body text color." }
+    ]
+  },
+  "accessibility": {
+    "ariaPattern": "non-interactive: presentational container (WAI-ARIA APG has no widget pattern; if the card is a meaningful region, the consumer adds role=group + aria-labelledby pointing at its heading)",
+    "role": "none (styled container; consumer may add region semantics)",
+    "requiredAttributes": [],
+    "screenReaderNotes": "The card is a visual grouping; slotted headings/text carry the semantics. Accent/tint is decorative.",
+    "focusManagement": "Non-interactive; not in the tab order."
+  },
+  "llm": {
+    "intent": "Group a small unit of related content behind a themed, role-colored frame — the default building block for slides, feature grids, and explainers.",
+    "allowedContexts": ["slides", "landing-pages", "explainers", "docs", "dashboards"],
+    "forbiddenContexts": ["as-a-button", "dense-data-tables"],
+    "dependencies": [],
+    "exampleUsage": [
+      "kind:'agent' + slot eyebrow 'Now · assembled agent' + h3 + ul  (contrast card)",
+      "variant:'row' kind:'human' + slot lead '1' + p  (numbered takeaway)"
+    ],
+    "antiPatterns": [
+      "Hardcoding a brand color instead of setting kind + binding --role-color-*",
+      "Putting interactive controls in a card without their own semantics",
+      "Using it as a data table (use a table/compare-panel)"
+    ],
+    "semanticMeaning": "A themed grouping of related content.",
+    "relatedElements": ["compare-panel", "section-divider"],
+    "priorityScore": 95,
+    "tags": ["layout", "container", "card"]
+  }
+}

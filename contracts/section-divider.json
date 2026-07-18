@@ -1,0 +1,55 @@
+{
+  "$schema": "https://raw.githubusercontent.com/plexusone/design-system-spec/main/schema/components/component.schema.json",
+  "id": "section-divider",
+  "name": "Section Divider",
+  "description": "A slide/section title marker: a large index number, a heading, and an optional lead line. Data-driven. The accent reads the shared --role-color-<kind> when `kind` is set, else the component-local --sd-accent token. Structural surfaces use --sd-* tokens. No brand tokens. Realized as the Lit Web Component lit/pds-section-divider.js.",
+  "category": "layout",
+  "variants": [
+    { "id": "default", "name": "Default", "description": "Number over heading over lead.", "isDefault": true }
+  ],
+  "states": [
+    { "id": "default", "description": "Static." }
+  ],
+  "props": [
+    { "name": "number", "type": "string", "description": "Large index (e.g. \"01\"). Optional." },
+    { "name": "title", "type": "string", "required": true, "description": "The section heading (rendered as a real <h2>)." },
+    { "name": "lead", "type": "string", "description": "Optional muted one-line description." },
+    { "name": "kind", "type": "string", "description": "Open role → accent for the number via the shared --role-color-<kind>. Empty falls back to --sd-accent." }
+  ],
+  "uses": [],
+  "tokensUsed": [],
+  "themingContract": {
+    "prefix": "sd",
+    "description": "SHARED --role-color-<kind> for the number accent when `kind` is set; else the local --sd-accent. Other surfaces are --sd-* locals. Set on :root to inherit into the shadow DOM.",
+    "tokens": [
+      { "id": "role-color-KIND", "cssProperty": "--role-color-<kind>", "semantic": "role-color", "shared": true, "defaultDark": "currentColor", "description": "SHARED. Number accent when `kind` is set." },
+      { "id": "sd-accent", "cssProperty": "--sd-accent", "semantic": "accent", "defaultDark": "currentColor", "description": "Number accent when no `kind` is given." },
+      { "id": "sd-title-color", "cssProperty": "--sd-title-color", "semantic": "heading", "defaultDark": "currentColor", "description": "Heading color." },
+      { "id": "sd-lead-color", "cssProperty": "--sd-lead-color", "semantic": "text", "defaultDark": "currentColor", "description": "Lead line color." }
+    ]
+  },
+  "accessibility": {
+    "ariaPattern": "non-interactive: section header (renders a native <h2>; the number is decorative)",
+    "role": "group",
+    "requiredAttributes": ["aria-label or the heading text"],
+    "screenReaderNotes": "The index number is decorative; the <h2> carries the section name.",
+    "focusManagement": "Non-interactive; not in the tab order."
+  },
+  "llm": {
+    "intent": "Announce a new section of a deck or long page with a numbered, prominent heading.",
+    "allowedContexts": ["slides", "long-form-docs", "landing-pages"],
+    "forbiddenContexts": ["inline-body-copy"],
+    "dependencies": [],
+    "exampleUsage": [
+      "number:'01' title:'The Shift' lead:'Why the ground moved under OAuth.' kind:'agent'"
+    ],
+    "antiPatterns": [
+      "Using it as a page's only <h1> (it renders <h2>)",
+      "Hardcoding the accent instead of kind / --sd-accent"
+    ],
+    "semanticMeaning": "The start of a new section, with an ordinal.",
+    "relatedElements": ["card"],
+    "priorityScore": 70,
+    "tags": ["layout", "section", "heading"]
+  }
+}

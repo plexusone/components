@@ -1,0 +1,49 @@
+{
+  "$schema": "https://raw.githubusercontent.com/plexusone/design-system-spec/main/schema/components/component.schema.json",
+  "id": "stepper",
+  "name": "Stepper",
+  "description": "A presentational sequence of stages/steps connected by arrows — e.g. a lifecycle (proposed → approved → active → complete). Each stage is a labeled node with an optional description. Data-driven; not an interactive form control. Each stage's accent reads the shared --role-color-<role>. Structural surfaces use --step-* tokens. No brand tokens. Realized as the Lit Web Component lit/pds-stepper.js.",
+  "category": "navigation",
+  "variants": [
+    { "id": "default", "name": "Default", "description": "Horizontal stage cards joined by arrows.", "isDefault": true }
+  ],
+  "states": [ { "id": "default", "description": "Static (presentational; no active-step state)." } ],
+  "props": [
+    { "name": "stages", "type": "array", "required": true, "description": "Ordered stages, left to right. Each: { label: string, description?: string, role?: string (open → accent) }." },
+    { "name": "label", "type": "string", "description": "Accessible name for the sequence." }
+  ],
+  "uses": [],
+  "tokensUsed": [],
+  "themingContract": {
+    "prefix": "step",
+    "description": "SHARED --role-color-<role> per stage accent; component-local --step-* for surfaces. Set on :root to inherit into the shadow DOM.",
+    "tokens": [
+      { "id": "role-color-ROLE", "cssProperty": "--role-color-<role>", "semantic": "role-color", "shared": true, "defaultDark": "currentColor", "description": "SHARED. Accent for a stage (label, border, tint)." },
+      { "id": "step-bg", "cssProperty": "--step-bg", "semantic": "surface", "defaultDark": "accent 6%", "description": "Stage background tint." },
+      { "id": "step-border", "cssProperty": "--step-border", "semantic": "border", "defaultDark": "accent 32%", "description": "Stage border." },
+      { "id": "step-desc-color", "cssProperty": "--step-desc-color", "semantic": "text", "defaultDark": "currentColor", "description": "Stage description color." },
+      { "id": "step-connector-color", "cssProperty": "--step-connector-color", "semantic": "border", "defaultDark": "currentColor", "description": "Arrow connector color." }
+    ]
+  },
+  "accessibility": {
+    "ariaPattern": "non-interactive: ordered list of stages (role=list). NOT the interactive APG-'stepper'/wizard pattern — it displays a process, it does not navigate one.",
+    "role": "list",
+    "requiredAttributes": ["label / aria-label"],
+    "screenReaderNotes": "Stages are read in order; labels and descriptions carry meaning. Accent is decorative.",
+    "focusManagement": "Non-interactive; not in the tab order."
+  },
+  "llm": {
+    "intent": "Show the stages of a process or lifecycle and how they progress.",
+    "allowedContexts": ["slides", "docs", "explainers", "dashboards"],
+    "forbiddenContexts": ["multi-step-forms (this is display-only)"],
+    "dependencies": [],
+    "exampleUsage": [
+      "stages:[{label:'Proposed',description:'Agent submits objective',role:'muted'},{label:'Approved',description:'Human grants a subset',role:'human'},{label:'Active',role:'agent'},{label:'Complete',role:'success'}]"
+    ],
+    "antiPatterns": ["Using it as an interactive wizard (it is display-only)", "More than ~6 stages (cramped)", "Hardcoding stage colors instead of role"],
+    "semanticMeaning": "An ordered progression of named stages.",
+    "relatedElements": ["sequence-diagram", "card"],
+    "priorityScore": 68,
+    "tags": ["process", "lifecycle", "steps", "navigation"]
+  }
+}

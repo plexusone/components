@@ -1,0 +1,61 @@
+{
+  "$schema": "https://raw.githubusercontent.com/plexusone/design-system-spec/main/schema/components/component.schema.json",
+  "id": "sequence-diagram",
+  "name": "Sequence Diagram",
+  "description": "A UML-style protocol sequence diagram: vertical actor lifelines (left to right in declaration order) with ordered messages between them, colored by an open 'role' vocabulary. Brand- and vocabulary-neutral: the component hardcodes no roles or colors. Each design system defines its own role names and binds the shared --role-color-<role> to its palette. Renderers conform to this contract — the Lit Web Component (lit/pds-sequence-diagram.js) and the presentation-spec Go widget both realize it and share the same theming contract.",
+  "category": "diagram",
+  "variants": [
+    { "id": "default", "name": "Default", "description": "Role-colored lifelines and messages.", "isDefault": true }
+  ],
+  "states": [
+    { "id": "default", "description": "Static rendered diagram." },
+    { "id": "capture", "description": "Animation-free rendering for single-frame video capture." }
+  ],
+  "props": [
+    { "name": "eyebrow", "type": "string", "description": "Optional mono kicker line above the heading." },
+    { "name": "heading", "type": "string", "description": "Optional heading rendered above the diagram." },
+    { "name": "subhead", "type": "string", "description": "Optional muted one-line description under the heading." },
+    { "name": "actors", "type": "array", "required": true, "description": "Lifelines, left to right in order. Each: { id: string (referenced by messages), label: string, role?: string }. role is an OPEN token — any string the consuming design system defines a shared --role-color-<role> for." },
+    { "name": "messages", "type": "array", "required": true, "description": "Ordered interactions, top to bottom. Each: { from: actorId, to: actorId (from==to renders a self-call), label: string, note?: string, role?: string (open; arrow color), dashed?: boolean }." },
+    { "name": "footnote", "type": "string", "description": "Optional muted caption below the diagram." }
+  ],
+  "uses": [],
+  "tokensUsed": [],
+  "themingContract": {
+    "prefix": "seq",
+    "description": "OPEN theming contract with two layers. (1) SHARED role colors: the component reads a color for role 'X' from the design-system-wide custom property --role-color-X (falling back to currentColor). --role-color-* is not sequence-specific — it is read by every role-colored component, so a theme binds it once. A theme sets --role-color-<role> for whatever roles its data uses — e.g. aistandardsio binds --role-color-agent: var(--agent); another brand binds --role-color-client: var(--brand-primary). (2) COMPONENT-LOCAL structural surfaces (prefix --seq-*) below. All set on :root so they inherit into light DOM (Go widget) AND the Web Component's shadow DOM.",
+    "tokens": [
+      { "id": "role-color-ROLE", "cssProperty": "--role-color-<role>", "semantic": "role-color", "shared": true, "defaultDark": "currentColor", "description": "SHARED across components. Color for actors/messages with role <role>. One per role the design system uses; the role name is open." },
+      { "id": "seq-label-color", "cssProperty": "--seq-label-color", "semantic": "message-label", "defaultDark": "currentColor", "description": "Message label text." },
+      { "id": "seq-note-color", "cssProperty": "--seq-note-color", "semantic": "message-note", "defaultDark": "currentColor", "description": "Dimmed trailing note on a message label." },
+      { "id": "seq-lifeline", "cssProperty": "--seq-lifeline", "semantic": "lifeline", "defaultDark": "currentColor", "description": "Vertical lifeline rules." },
+      { "id": "seq-footnote-color", "cssProperty": "--seq-footnote-color", "semantic": "footnote", "defaultDark": "currentColor", "description": "Footnote / legend text." }
+    ]
+  },
+  "accessibility": {
+    "ariaPattern": "non-interactive: labeled image (WAI-ARIA APG has no widget pattern for a static diagram; use role=img + aria-label + a text alternative)",
+    "role": "img",
+    "requiredAttributes": ["aria-label (summarizing the flow)"],
+    "screenReaderNotes": "Provide an aria-label or adjacent prose describing the sequence; arrows are not independently readable.",
+    "focusManagement": "Non-interactive; not in the tab order."
+  },
+  "llm": {
+    "intent": "Show ordered messages between parties in a protocol flow, colored by an open role vocabulary, without hand-authoring markup.",
+    "allowedContexts": ["slides", "protocol-docs", "explainers", "architecture-pages"],
+    "forbiddenContexts": ["dense-data-tables", "quantitative-charts"],
+    "dependencies": [],
+    "exampleUsage": [
+      "aistandardsio: actors:[{id:'agent',label:'Agent',role:'agent'},{id:'resource',label:'Resource',role:'workload'}] + :root{--role-color-agent:var(--agent);--role-color-workload:var(--workload)}",
+      "another brand: actors:[{id:'svc',label:'Service',role:'primary'},{id:'db',label:'Store',role:'accent'}] + :root{--role-color-primary:var(--brand-primary);--role-color-accent:var(--brand-accent)}"
+    ],
+    "antiPatterns": [
+      "Encoding the diagram as raw HTML instead of actors/messages data",
+      "Hardcoding brand colors instead of binding --role-color-<role>",
+      "More than ~6 actors (lanes get cramped at 1280px)"
+    ],
+    "semanticMeaning": "A time-ordered protocol interaction between named parties.",
+    "relatedElements": ["identity-badge", "system-diagram"],
+    "priorityScore": 80,
+    "tags": ["protocol", "flow", "diagram"]
+  }
+}

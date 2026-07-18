@@ -1,0 +1,67 @@
+{
+  "$schema": "https://raw.githubusercontent.com/plexusone/design-system-spec/main/schema/components/component.schema.json",
+  "id": "identity-badge",
+  "name": "Identity Badge",
+  "description": "A compact, verifiable identity chip for an AAuth principal — an agent, human, or workload — showing its identifier (e.g. aauth:billing@acme.example), an optional label, and a lifecycle/verification status. Two axes: kind (an open ROLE, colored via the shared --role-color-<kind> contract) and status (an open lifecycle STATE, colored via the shared --status-color-<status> contract). Brand- and vocabulary-neutral: the component hardcodes no roles, no statuses, and no colors. Realized as the Lit Web Component lit/pds-identity-badge.js.",
+  "category": "identity",
+  "variants": [
+    { "id": "chip", "name": "Chip", "description": "Compact inline pill: status pip + label/identifier + status tag. Default.", "isDefault": true },
+    { "id": "card", "name": "Card", "description": "Block form: adds the full identifier line and an optional key fingerprint. For docs/detail contexts." }
+  ],
+  "states": [
+    { "id": "verified", "description": "Proof-of-possession validated; the identity's key signature checked out. Colored via --status-color-verified." },
+    { "id": "pending", "description": "Awaiting verification or deferred consent (e.g. AAuth 202 Accepted). Colored via --status-color-pending." },
+    { "id": "unverified", "description": "No proof presented or checked; informational only. Colored via --status-color-unverified." },
+    { "id": "revoked", "description": "Key or delegation revoked; the identity must not be trusted. Colored via --status-color-revoked." }
+  ],
+  "props": [
+    { "name": "identifier", "type": "string", "required": true, "description": "The AAuth identity URI, e.g. \"aauth:billing@acme.example\". Rendered in monospace; always present in the card variant, and as the chip's primary text when no label is given." },
+    { "name": "label", "type": "string", "description": "Optional human-friendly name, e.g. \"Billing Agent\". When present it is the chip's primary text and the identifier becomes secondary." },
+    { "name": "kind", "type": "string", "description": "The identity's role — an OPEN token colored via the shared --role-color-<kind> (e.g. agent, human, workload; another brand may use primary, service). Drives the pip, border, and label color. Empty renders in currentColor." },
+    { "name": "status", "type": "string", "description": "Lifecycle/verification state — an OPEN token colored via the shared --status-color-<status> (conventionally verified | pending | unverified | revoked). Drives the status pip and tag. Empty renders no status tag." },
+    { "name": "fingerprint", "type": "string", "description": "Optional short key fingerprint (e.g. \"SHA256:aB3d…9f\"), shown only in the card variant." },
+    { "name": "variant", "type": "string", "default": "chip", "description": "\"chip\" (compact inline) or \"card\" (block with identifier + fingerprint)." }
+  ],
+  "uses": [],
+  "tokensUsed": [],
+  "themingContract": {
+    "prefix": "badge",
+    "description": "OPEN theming contract with two SHARED color layers plus component-local structure. (1) --role-color-<kind> (SHARED with sequence-diagram and every role-colored component): the identity's kind color. (2) --status-color-<status> (SHARED with any component that has a status axis): the lifecycle color. (3) component-local --badge-* structural surfaces. All read with a currentColor / sensible fallback, set on :root so they inherit into the shadow DOM. A brand binds --role-color-* and --status-color-* once and skins every component.",
+    "tokens": [
+      { "id": "role-color-KIND", "cssProperty": "--role-color-<kind>", "semantic": "role-color", "shared": true, "defaultDark": "currentColor", "description": "SHARED across components. Color for an identity of kind <kind> (pip/border/label)." },
+      { "id": "status-color-STATUS", "cssProperty": "--status-color-<status>", "semantic": "status-color", "shared": true, "defaultDark": "currentColor", "description": "SHARED across components. Color for lifecycle status <status> (status pip + tag)." },
+      { "id": "badge-radius", "cssProperty": "--badge-radius", "semantic": "shape", "defaultDark": "999px", "description": "Corner radius of the chip/card." },
+      { "id": "badge-bg", "cssProperty": "--badge-bg", "semantic": "surface", "defaultDark": "transparent", "description": "Chip/card background fill." },
+      { "id": "badge-label-color", "cssProperty": "--badge-label-color", "semantic": "label", "defaultDark": "currentColor", "description": "Primary label text." },
+      { "id": "badge-id-color", "cssProperty": "--badge-id-color", "semantic": "identifier", "defaultDark": "currentColor", "description": "Monospace identifier text." },
+      { "id": "badge-fingerprint-color", "cssProperty": "--badge-fingerprint-color", "semantic": "fingerprint", "defaultDark": "currentColor", "description": "Key fingerprint text (card variant)." }
+    ]
+  },
+  "accessibility": {
+    "ariaPattern": "non-interactive: labeled group (role=group + aria-label; status conveyed as text, not color alone). If ever made activatable, follow the APG Button pattern.",
+    "role": "group",
+    "requiredAttributes": ["aria-label (identity + status, e.g. \"Billing Agent, verified\")"],
+    "screenReaderNotes": "The pip and status color are decorative; the status must also be conveyed as text (the status tag) so it is not color-only.",
+    "focusManagement": "Non-interactive by default; not in the tab order unless the host wraps it in a control."
+  },
+  "llm": {
+    "intent": "Show who a request or action belongs to — a named, typed, verifiable AAuth identity — with its trust state visible at a glance.",
+    "allowedContexts": ["slides", "protocol-docs", "explainers", "dashboards", "audit-logs", "consent-screens"],
+    "forbiddenContexts": ["body-copy", "as-a-button"],
+    "dependencies": [],
+    "exampleUsage": [
+      "chip: identifier:'aauth:billing@acme.example' label:'Billing Agent' kind:'agent' status:'verified'",
+      "card: identifier:'aauth:ci@ci.example' kind:'workload' status:'pending' fingerprint:'SHA256:aB3d…9f' variant:'card'  (AAuth 202 deferred consent)",
+      "revoked: identifier:'aauth:old@x.example' kind:'agent' status:'revoked'  → --status-color-revoked"
+    ],
+    "antiPatterns": [
+      "Conveying status by color only (drop the status tag) — fails a11y",
+      "Hardcoding kind or status colors instead of binding --role-color-* / --status-color-*",
+      "Using it as a clickable control without adding button semantics"
+    ],
+    "semanticMeaning": "The authenticated, typed identity behind an action, plus its verification state.",
+    "relatedElements": ["sequence-diagram", "system-diagram"],
+    "priorityScore": 85,
+    "tags": ["identity", "auth", "status", "badge"]
+  }
+}

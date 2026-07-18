@@ -1,0 +1,53 @@
+{
+  "$schema": "https://raw.githubusercontent.com/plexusone/design-system-spec/main/schema/components/component.schema.json",
+  "id": "cover",
+  "name": "Cover",
+  "description": "A title/closing hero layout. Slot-based: it vertically centers slotted content (wordmark, heading, lead, footer) with hero spacing and typography; `align` chooses left or center. Doubles as a web page hero. Structural surfaces use --cover-* tokens. No brand tokens. Realized as the Lit Web Component lit/pds-cover.js.",
+  "category": "layout",
+  "variants": [
+    { "id": "left", "name": "Left", "description": "Left-aligned hero (align='left', default).", "isDefault": true },
+    { "id": "center", "name": "Center", "description": "Center-aligned hero (align='center')." }
+  ],
+  "states": [ { "id": "default", "description": "Static." } ],
+  "slots": [
+    { "name": "wordmark", "description": "Optional brand wordmark line at the top." },
+    { "name": "default", "description": "The hero body — heading (h1) and lead (p) get hero typography." },
+    { "name": "footer", "description": "Optional footer row (links, cards, fine print)." }
+  ],
+  "props": [
+    { "name": "align", "type": "string", "default": "left", "description": "\"left\" or \"center\"." }
+  ],
+  "uses": [],
+  "tokensUsed": [],
+  "themingContract": {
+    "prefix": "cover",
+    "description": "Component-local --cover-* structural tokens. Slotted h1/p read --cover-title-color / --cover-lead-color (default inherit). Set on :root to inherit into the shadow DOM.",
+    "tokens": [
+      { "id": "cover-pad", "cssProperty": "--cover-pad", "semantic": "spacing", "defaultDark": "56px 72px", "description": "Hero padding." },
+      { "id": "cover-title-size", "cssProperty": "--cover-title-size", "semantic": "type", "defaultDark": "64px", "description": "Heading font size." },
+      { "id": "cover-title-color", "cssProperty": "--cover-title-color", "semantic": "heading", "defaultDark": "inherit", "description": "Heading color." },
+      { "id": "cover-lead-color", "cssProperty": "--cover-lead-color", "semantic": "text", "defaultDark": "inherit", "description": "Lead color." }
+    ]
+  },
+  "accessibility": {
+    "ariaPattern": "non-interactive: presentational hero (renders slotted <h1> as the page/section title; wordmark/footer are supporting content)",
+    "role": "none (layout; the slotted <h1> provides the heading)",
+    "requiredAttributes": [],
+    "screenReaderNotes": "The slotted heading carries the title; decorative background/wordmark are not essential to read.",
+    "focusManagement": "Non-interactive; slotted links (if any) keep their own semantics."
+  },
+  "llm": {
+    "intent": "Open or close a deck (or a web page) with a prominent title, tagline, and supporting wordmark/footer.",
+    "allowedContexts": ["slides", "landing-pages"],
+    "forbiddenContexts": ["inline-content", "dense-layouts"],
+    "dependencies": [],
+    "exampleUsage": [
+      "align:'center' + slot wordmark 'AIStandards.io' + h1 'Identity for every HTTP client.' + p tagline + slot footer (3 cards)"
+    ],
+    "antiPatterns": ["Using multiple covers on one page", "Putting body content in a cover"],
+    "semanticMeaning": "The hero/title of a deck or page.",
+    "relatedElements": ["card", "legend"],
+    "priorityScore": 55,
+    "tags": ["layout", "hero", "cover", "title"]
+  }
+}
