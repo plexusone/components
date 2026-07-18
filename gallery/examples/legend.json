@@ -1,0 +1,20 @@
+{
+  "preview": {
+    "height": 90,
+    "data": { "prefix": "Identity", "items": [ { "label": "Human", "role": "human" }, { "label": "Agent", "role": "agent" }, { "label": "Service", "role": "workload" } ] }
+  },
+  "examples": [
+    {
+      "title": "Identity color key",
+      "note": "Each swatch reads the shared --role-color-<role>; labels carry the meaning (never color alone).",
+      "tag": "pds-legend",
+      "height": 60,
+      "data": { "prefix": "Identity", "items": [
+        { "label": "Human / Principal", "role": "human" },
+        { "label": "Agent / LLM workload", "role": "agent" },
+        { "label": "Deterministic service", "role": "workload" },
+        { "label": "Verified", "role": "success" }
+      ] }
+    }
+  ]
+}

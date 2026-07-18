@@ -1,0 +1,31 @@
+{
+  "preview": {
+    "attrs": { "kind": "agent" },
+    "html": "<span slot='eyebrow'>Now · the assembled agent</span><h3>Assembled at runtime</h3><p>Picks its tool chain live, one call at a time — across services it was never registered with.</p>"
+  },
+  "examples": [
+    {
+      "title": "Contrast cards — then vs now",
+      "note": "Slot-based: the card themes the frame + eyebrow; you slot the heading, text, and list. `kind` drives the accent, tint, and glow via the shared --role-color-<kind>.",
+      "tag": "pds-card",
+      "layout": "grid",
+      "cols": 2,
+      "items": [
+        { "attrs": { "kind": "workload" }, "html": "<span slot='eyebrow'>Then · the written client</span><h3>Authored &amp; registered</h3><ul><li>Developer <strong>writes</strong> the client by hand</li><li><strong>Registered once</strong> — client_id + secret</li><li>Talks to a known, fixed set of services</li><li>Permissions declared at build time</li></ul>" },
+        { "attrs": { "kind": "agent" }, "html": "<span slot='eyebrow'>Now · the assembled agent</span><h3>Assembled at runtime</h3><ul><li>Picks its tool chain live, one call at a time</li><li>Meets services it was <strong>never registered with</strong></li><li>Spans orgs, clouds &amp; identity domains</li><li>Authority defined by <strong>mission</strong>, not scope</li></ul>" }
+      ]
+    },
+    {
+      "title": "Row variant — numbered takeaways",
+      "note": "The `row` variant places a lead element (slot='lead', here a number) beside the body.",
+      "tag": "pds-card",
+      "layout": "grid",
+      "cols": 1,
+      "items": [
+        { "attrs": { "kind": "human", "variant": "row" }, "html": "<span slot='lead'>1</span><p><strong>Clients get server-grade identity.</strong> Cryptographic, self-published, portable — no registration, no shared secret.</p>" },
+        { "attrs": { "kind": "agent", "variant": "row" }, "html": "<span slot='lead'>2</span><p><strong>Proof-of-possession, not bearer.</strong> Every token bound; every request signed. Leaked ≠ compromised.</p>" },
+        { "attrs": { "kind": "workload", "variant": "row" }, "html": "<span slot='lead'>3</span><p><strong>Mission &gt; scope.</strong> Bounded intent with wide, cross-service reach and a built-in oversight dial.</p>" }
+      ]
+    }
+  ]
+}

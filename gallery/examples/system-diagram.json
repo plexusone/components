@@ -1,0 +1,42 @@
+{
+  "preview": {
+    "height": 150,
+    "data": {
+      "viewBox": "0 0 1140 380",
+      "nodes": [
+        { "id": "human", "label": "Human", "role": "human", "x": 40, "y": 150, "w": 170, "h": 84 },
+        { "id": "agent", "label": "Agent", "role": "agent", "x": 300, "y": 150, "w": 180, "h": 84 },
+        { "id": "resource", "label": "Resource", "role": "workload", "x": 940, "y": 150, "w": 170, "h": 84 }
+      ],
+      "edges": [ { "from": "human", "to": "agent", "label": "delegates" }, { "from": "agent", "to": "resource", "label": "signed request" } ]
+    }
+  },
+  "examples": [
+    {
+      "title": "The Participants",
+      "note": "Nodes at author-provided coordinates; edges auto-clip to the node borders with arrowheads. Node color reads the shared --role-color-<role>.",
+      "tag": "pds-system-diagram",
+      "height": 380,
+      "data": {
+        "viewBox": "0 0 1140 380",
+        "label": "AAuth participants: human, agent + provider, person server, access server, resource",
+        "nodes": [
+          { "id": "human", "label": "Human", "sublabel": "principal", "role": "human", "x": 40, "y": 150, "w": 170, "h": 84 },
+          { "id": "provider", "label": "Agent Provider", "sublabel": "issues identity · JWKS", "role": "agent", "x": 300, "y": 30, "w": 180, "h": 72 },
+          { "id": "agent", "label": "Agent", "sublabel": "aauth:bot@example.com", "role": "agent", "x": 300, "y": 150, "w": 180, "h": 84 },
+          { "id": "personserver", "label": "Person Server", "sublabel": "speaks for the human", "role": "workload", "x": 660, "y": 30, "w": 190, "h": 84 },
+          { "id": "accessserver", "label": "Access Server", "sublabel": "federates across domains", "role": "workload", "x": 660, "y": 270, "w": 190, "h": 84, "dashed": true },
+          { "id": "resource", "label": "Resource", "sublabel": "protected API", "role": "workload", "x": 940, "y": 150, "w": 170, "h": 84 }
+        ],
+        "edges": [
+          { "from": "human", "to": "agent", "label": "delegates" },
+          { "from": "agent", "to": "provider" },
+          { "from": "agent", "to": "personserver", "label": "token exchange" },
+          { "from": "agent", "to": "resource", "label": "signed request" },
+          { "from": "personserver", "to": "accessserver", "dashed": true },
+          { "from": "accessserver", "to": "resource", "label": "grants" }
+        ]
+      }
+    }
+  ]
+}

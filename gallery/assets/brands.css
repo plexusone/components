@@ -1,0 +1,72 @@
+/* Brand token scopes for the live brand switcher.
+ *
+ * Each brand is a complete skin: palette + the SHARED contracts (--role-color-*,
+ * --status-color-*) + component-local structural surfaces (--seq-*, --badge-*) +
+ * page chrome vars. gallery.js swaps document.documentElement[data-brand]; because
+ * every component reads these from :root, the whole page reskins instantly — the
+ * thing single-brand galleries (Shadcn, Bootstrap) structurally can't show.
+ *
+ * The switcher demonstrates RE-SKINNING (same role names, different palettes).
+ * OPEN vocabulary (different role *names* per brand) is proven separately in
+ * ../demo/demo.html. Here every brand binds the same identity kinds so the
+ * examples stay meaningful across brands. */
+
+/* ---- AIStandards.io (dark) — default ---- */
+:root,
+:root[data-brand="aistd"] {
+  --brand-name: "AIStandards.io";
+  --page-bg: #0a0a0f; --panel-bg: #12121a; --panel-bg-2: #0d0d14;
+  --line: #1e1e2e; --line-2: #2e2e42;
+  --text: #e4e4ed; --text-muted: #8888a0; --text-dim: #55556a; --accent: #ff6b00;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --role-color-agent: #ff6b00; --role-color-human: #00d4ff; --role-color-workload: #a855f7;
+  --role-color-muted: #55556a; --role-color-success: #4ade80;
+
+  --status-color-verified: #4ade80; --status-color-pending: #f5a623;
+  --status-color-unverified: #55556a; --status-color-revoked: #ff5470;
+
+  --seq-label-color: #e4e4ed; --seq-note-color: #55556a; --seq-lifeline: #2e2e42; --seq-footnote-color: #55556a;
+
+  --badge-radius: 999px; --badge-bg: color-mix(in srgb, var(--role-color-agent) 8%, transparent);
+  --badge-id-color: #e4e4ed; --badge-label-color: #e4e4ed; --badge-fingerprint-color: #8888a0;
+}
+
+/* ---- PlexusOne (dark) ---- */
+:root[data-brand="plexus"] {
+  --brand-name: "PlexusOne";
+  --page-bg: #0a0e1a; --panel-bg: #0f172a; --panel-bg-2: #0c1322;
+  --line: #1e293b; --line-2: #334155;
+  --text: #e8eaf6; --text-muted: #94a3b8; --text-dim: #64748b; --accent: #06b6d4;
+
+  --role-color-agent: #06b6d4; --role-color-human: #22d3ee; --role-color-workload: #8b5cf6;
+  --role-color-muted: #475569; --role-color-success: #22c55e;
+
+  --status-color-verified: #22c55e; --status-color-pending: #f59e0b;
+  --status-color-unverified: #475569; --status-color-revoked: #ec4899;
+
+  --seq-label-color: #e8eaf6; --seq-note-color: #64748b; --seq-lifeline: #334155; --seq-footnote-color: #64748b;
+
+  --badge-bg: color-mix(in srgb, var(--role-color-agent) 10%, transparent);
+  --badge-id-color: #e8eaf6; --badge-label-color: #e8eaf6; --badge-fingerprint-color: #94a3b8;
+}
+
+/* ---- ProductBuildersHQ (light) ---- */
+:root[data-brand="pbhq"] {
+  --brand-name: "ProductBuildersHQ";
+  --page-bg: #ffffff; --panel-bg: #f8fdf9; --panel-bg-2: #f1f7f2;
+  --line: #d1d5db; --line-2: #9ca3af;
+  --text: #111827; --text-muted: #4b5563; --text-dim: #6b7280; --accent: #064e3b;
+
+  --role-color-agent: #064e3b; --role-color-human: #047857; --role-color-workload: #eab308;
+  --role-color-muted: #9ca3af; --role-color-success: #047857;
+
+  --status-color-verified: #047857; --status-color-pending: #d97706;
+  --status-color-unverified: #9ca3af; --status-color-revoked: #dc2626;
+
+  --seq-label-color: #111827; --seq-note-color: #6b7280; --seq-lifeline: #d1d5db; --seq-footnote-color: #6b7280;
+
+  --badge-bg: color-mix(in srgb, var(--role-color-agent) 6%, transparent);
+  --badge-id-color: #111827; --badge-label-color: #111827; --badge-fingerprint-color: #6b7280;
+}

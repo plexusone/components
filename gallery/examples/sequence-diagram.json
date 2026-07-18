@@ -1,0 +1,43 @@
+{
+  "preview": {
+    "height": 156,
+    "data": {
+      "actors": [
+        { "id": "agent", "label": "Agent", "role": "agent" },
+        { "id": "resource", "label": "Resource", "role": "workload" },
+        { "id": "provider", "label": "Provider", "role": "agent" }
+      ],
+      "messages": [
+        { "from": "agent", "to": "resource", "label": "Signed request", "role": "agent" },
+        { "from": "resource", "to": "provider", "label": "Fetch keys", "role": "muted", "dashed": true },
+        { "from": "resource", "to": "agent", "label": "200 OK", "role": "workload" }
+      ]
+    }
+  },
+  "examples": [
+    {
+      "title": "Identity-only access",
+      "note": "The agent signs every request; the resource verifies it. No token, no authorization server.",
+      "tag": "pds-sequence-diagram",
+      "height": 380,
+      "data": {
+        "eyebrow": "Access Mode · 01 · Identity-Only",
+        "heading": "Sign. Verify. Access.",
+        "subhead": "A proven identity is enough.",
+        "actors": [
+          { "id": "agent", "label": "Agent", "role": "agent" },
+          { "id": "resource", "label": "Resource", "role": "workload" },
+          { "id": "provider", "label": "Agent Provider", "role": "agent" }
+        ],
+        "messages": [
+          { "from": "agent", "to": "resource", "label": "Signed request", "note": "RFC 9421", "role": "agent" },
+          { "from": "resource", "to": "provider", "label": "Fetch public keys", "note": "if not cached", "role": "muted", "dashed": true },
+          { "from": "provider", "to": "resource", "label": "Public keys", "role": "muted", "dashed": true },
+          { "from": "resource", "to": "resource", "label": "Verify signature", "role": "workload" },
+          { "from": "resource", "to": "agent", "label": "200 · Protected resource", "role": "workload" }
+        ],
+        "footnote": "— solid: always · – – dashed: only on cache miss"
+      }
+    }
+  ]
+}

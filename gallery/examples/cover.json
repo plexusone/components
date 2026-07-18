@@ -1,0 +1,16 @@
+{
+  "preview": {
+    "attrs": { "align": "center", "style": "--cover-title-size:24px;--cover-pad:18px" },
+    "html": "<span slot='wordmark'>AIStandards.io</span><h1>Identity for every HTTP client.</h1><p>An identity the web can verify.</p>"
+  },
+  "examples": [
+    {
+      "title": "Closing cover",
+      "note": "Slot-based hero: slot the wordmark, heading, and lead; `align` centers it. Doubles as a web page hero.",
+      "tag": "pds-cover",
+      "height": 420,
+      "attrs": { "align": "center" },
+      "html": "<span slot='wordmark'>AIStandards.io</span><h1>Identity for <em>every</em> HTTP client.</h1><p>Agents that act on our behalf need an identity the web can verify, authority bounded by intent, and a human in the loop when it counts.</p>"
+    }
+  ]
+}

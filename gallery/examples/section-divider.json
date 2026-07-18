@@ -1,0 +1,19 @@
+{
+  "preview": {
+    "height": 150,
+    "data": { "number": "01", "title": "The Shift", "lead": "Why the ground moved under OAuth.", "kind": "agent" }
+  },
+  "examples": [
+    {
+      "title": "Section dividers",
+      "note": "Data-driven: a large index number (accent via `kind`), a real <h2> heading, and an optional lead.",
+      "tag": "pds-section-divider",
+      "layout": "grid",
+      "cols": 2,
+      "items": [
+        { "data": { "number": "01", "title": "The Shift", "lead": "Why the ground moved under OAuth.", "kind": "agent" } },
+        { "data": { "number": "04", "title": "Four Access Modes", "lead": "An adoption ladder — each rung adds one capability.", "kind": "workload" } }
+      ]
+    }
+  ]
+}

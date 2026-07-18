@@ -1,0 +1,20 @@
+{
+  "preview": {
+    "height": 130,
+    "data": { "stages": [ { "label": "Proposed", "role": "muted" }, { "label": "Approved", "role": "human" }, { "label": "Active", "role": "agent" }, { "label": "Complete", "role": "success" } ] }
+  },
+  "examples": [
+    {
+      "title": "Mission lifecycle",
+      "note": "A presentational stage track (not an interactive wizard). Each stage's accent reads the shared --role-color-<role>.",
+      "tag": "pds-stepper",
+      "height": 170,
+      "data": { "stages": [
+        { "label": "Proposed", "description": "Agent submits objective + requested permissions + interaction type", "role": "muted" },
+        { "label": "Approved", "description": "Human grants a subset, denies, or constrains — may go pending", "role": "human" },
+        { "label": "Active", "description": "Agent operates within the mission envelope", "role": "agent" },
+        { "label": "Complete", "description": "Authority ends with the goal, not a fixed clock", "role": "success" }
+      ] }
+    }
+  ]
+}

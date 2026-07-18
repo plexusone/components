@@ -1,0 +1,39 @@
+{
+  "preview": {
+    "data": { "identifier": "aauth:billing@acme.example", "label": "Billing Agent", "kind": "agent", "status": "verified", "fingerprint": "SHA256:aB3d…9f21", "variant": "card" }
+  },
+  "examples": [
+    {
+      "title": "Chips — kind × status",
+      "note": "The kind color comes from the shared --role-color-* contract; the status color from --status-color-*. Both are decorative — the status word carries the meaning.",
+      "tag": "pds-identity-badge",
+      "layout": "wrap",
+      "items": [
+        { "data": { "identifier": "aauth:billing@acme.example", "label": "Billing Agent", "kind": "agent", "status": "verified" } },
+        { "data": { "identifier": "aauth:jane@acme.example", "label": "Jane Doe", "kind": "human", "status": "verified" } },
+        { "data": { "identifier": "aauth:ci@ci.example", "label": "CI Runner", "kind": "workload", "status": "pending" } },
+        { "data": { "identifier": "aauth:probe@x.example", "label": "Probe", "kind": "agent", "status": "unverified" } },
+        { "data": { "identifier": "aauth:old@x.example", "label": "Retired Agent", "kind": "agent", "status": "revoked" } }
+      ]
+    },
+    {
+      "title": "Chips — identifier only (no label)",
+      "tag": "pds-identity-badge",
+      "layout": "wrap",
+      "items": [
+        { "data": { "identifier": "aauth:billing@acme.example", "kind": "agent", "status": "verified" } },
+        { "data": { "identifier": "aauth:ci@ci.example", "kind": "workload", "status": "pending" } }
+      ]
+    },
+    {
+      "title": "Cards — with key fingerprint",
+      "note": "The card variant adds the full identifier and an optional key fingerprint — for docs, audit logs, and consent screens.",
+      "tag": "pds-identity-badge",
+      "layout": "wrap",
+      "items": [
+        { "data": { "identifier": "aauth:billing@acme.example", "label": "Billing Agent", "kind": "agent", "status": "verified", "fingerprint": "SHA256:aB3d…9f21", "variant": "card" } },
+        { "data": { "identifier": "aauth:ci@ci.example", "label": "CI Runner", "kind": "workload", "status": "pending", "fingerprint": "SHA256:7c0e…14aa", "variant": "card" } }
+      ]
+    }
+  ]
+}
