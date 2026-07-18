@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>pds-sequence-diagram — one component, three brands</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script type="module" src="../lit/pds-sequence-diagram.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: 'Inter', system-ui, sans-serif; }
+  .panel { padding: 30px 44px 40px; height: 470px; }
+  .panel .tag {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    opacity: 0.6; margin-bottom: 4px;
+  }
+  .panel h3 { font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 700; margin-bottom: 18px; }
+  .panel pds-sequence-diagram { height: 360px; display: block; }
+
+  /* Each brand is just a token scope. Same component, same flow — different
+     --role-color-* bindings, palette, and light/dark. */
+  .aistd {
+    background: #0a0a0f; color: #e4e4ed;
+    --accent: #ff6b00; --text: #e4e4ed; --text-muted: #8888a0; --font-mono: 'JetBrains Mono', monospace;
+    --role-color-agent: #ff6b00; --role-color-workload: #a855f7; --role-color-muted: #55556a;
+    --seq-label-color: #e4e4ed; --seq-note-color: #55556a; --seq-lifeline: #2e2e42; --seq-footnote-color: #55556a;
+  }
+  .plexus {
+    background: #0a0e1a; color: #e8eaf6;
+    --accent: #06b6d4; --text: #e8eaf6; --text-muted: #94a3b8; --font-mono: 'JetBrains Mono', monospace;
+    --role-color-primary: #06b6d4; --role-color-secondary: #8b5cf6; --role-color-muted: #475569;
+    --seq-label-color: #e8eaf6; --seq-note-color: #64748b; --seq-lifeline: #334155; --seq-footnote-color: #64748b;
+  }
+  .pbhq {
+    background: #ffffff; color: #111827;
+    --accent: #064e3b; --text: #111827; --text-muted: #4b5563; --font-mono: 'JetBrains Mono', monospace;
+    --role-color-primary: #064e3b; --role-color-accent: #eab308; --role-color-muted: #9ca3af;
+    --seq-label-color: #111827; --seq-note-color: #6b7280; --seq-lifeline: #d1d5db; --seq-footnote-color: #6b7280;
+  }
+</style>
+</head>
+<body>
+  <div class="panel aistd">
+    <div class="tag">AIStandards.io · dark · roles: agent / workload</div>
+    <h3>One &lt;pds-sequence-diagram&gt; — three brands, three token sets, one implementation.</h3>
+    <pds-sequence-diagram id="a"></pds-sequence-diagram>
+  </div>
+  <div class="panel plexus">
+    <div class="tag">PlexusOne · dark · roles: primary / secondary</div>
+    <pds-sequence-diagram id="b"></pds-sequence-diagram>
+  </div>
+  <div class="panel pbhq">
+    <div class="tag">ProductBuildersHQ · light · roles: primary / accent</div>
+    <pds-sequence-diagram id="c"></pds-sequence-diagram>
+  </div>
+
+  <script type="module">
+    // One flow. Each brand supplies role names for its three actors; the
+    // component reads var(--role-color-<role>) — shared, open vocabulary.
+    const flow = (r) => ({
+      actors: [
+        { id: 'a', label: 'Client', role: r.a },
+        { id: 'b', label: 'Service', role: r.b },
+        { id: 'c', label: 'Directory', role: r.a },
+      ],
+      messages: [
+        { from: 'a', to: 'b', label: 'Signed request', note: 'RFC 9421', role: r.a },
+        { from: 'b', to: 'c', label: 'Fetch public keys', note: 'if not cached', role: 'muted', dashed: true },
+        { from: 'c', to: 'b', label: 'Keys', role: 'muted', dashed: true },
+        { from: 'b', to: 'b', label: 'Verify signature', role: r.b },
+        { from: 'b', to: 'a', label: '200 · OK', role: r.b },
+      ],
+      footnote: '— solid: always · – – dashed: only on cache miss',
+    });
+
+    document.getElementById('a').data = flow({ a: 'agent', b: 'workload' });
+    document.getElementById('b').data = flow({ a: 'primary', b: 'secondary' });
+    document.getElementById('c').data = flow({ a: 'primary', b: 'accent' });
+  </script>
+</body>
+</html>
