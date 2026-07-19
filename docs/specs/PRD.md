@@ -124,6 +124,15 @@ current roadmap (our components are largely presentational), so "build our own" 
 unambiguous today. The one cost to own consciously: **accessibility and cross-browser
 correctness** for any future *interactive* component we author ourselves.
 
+**Decision (kept): the Go pipeline stays.** The two-renderer design is contingent on
+rendering decks through `presentation-spec` (Go) rather than in a browser with the Lit
+components — a browser-only path would collapse to one renderer and weaken the case for a
+bespoke library. We considered that and chose to keep the Go IR: presentations-as-code,
+HTML **and** PDF from one source, deterministic server-side rendering, and Go-ecosystem fit
+outweigh the dual-renderer cost. So the two-renderer contract is a deliberate, retained
+architecture, and "write the Go widget" remains a definition-of-done step for deck-facing
+components.
+
 ## 9. Open questions
 
 - Do we ship framework wrappers (React/Vue) or rely on native custom-element interop?
