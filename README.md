@@ -13,11 +13,9 @@ and the whole page reskins live. Key docs: [Workflow](docs/workflow.md) ·
 ```
 components/
 ├── contracts/    # component contracts — the source of truth (conform to design-system-spec)
-│   ├── sequence-diagram.json
-│   └── identity-badge.json
-├── lit/          # canonical renderers — Lit Web Components
-│   ├── pds-sequence-diagram.js
-│   └── pds-identity-badge.js
+│   └── *.json    # 9: card, compare-panel, cover, identity-badge, legend,
+│                 #    section-divider, sequence-diagram, stepper, system-diagram
+├── lit/          # canonical renderers — Lit Web Components (pds-<id>.js, one per contract)
 ├── demo/         # open-vocabulary cross-brand proof
 │   └── demo.html
 ├── gallery/      # gallery build tooling (build.mjs, examples/, assets/) — build-time
@@ -108,54 +106,52 @@ renderer that fits the target; the contract and the skin stay put.
 
 ## Components
 
-### `sequence-diagram`
+Nine components — each a contract + a `pds-<id>` Lit element (deck-facing ones also have a
+Go widget). Full API, live examples, and per-component code are in the
+**[gallery](docs/gallery/index.html)**.
 
-UML-style protocol sequence diagram: vertical actor lifelines with ordered
-messages, colored by the open role vocabulary. Element:
-`<pds-sequence-diagram>`.
+| Component | Element | Category | What |
+|-----------|---------|----------|------|
+| `card` | `<pds-card>` | layout | themed glow/tinted content card (slot-based) |
+| `compare-panel` | `<pds-compare-panel>` | data-display | side-by-side comparison columns |
+| `cover` | `<pds-cover>` | layout | title/closing hero (slot-based) |
+| `identity-badge` | `<pds-identity-badge>` | identity | verifiable AAuth identity chip (kind × status) |
+| `legend` | `<pds-legend>` | data-display | role/status color key |
+| `section-divider` | `<pds-section-divider>` | layout | numbered section title |
+| `sequence-diagram` | `<pds-sequence-diagram>` | diagram | protocol sequence (actors + messages) |
+| `stepper` | `<pds-stepper>` | navigation | presentational stage / lifecycle track |
+| `system-diagram` | `<pds-system-diagram>` | diagram | node/edge architecture diagram (SVG) |
+
+Components are either **data-driven** (set `.data`) or **slot-based** (author markup inside) —
+one of each:
 
 ```js
+// data-driven — sequence-diagram
 import '@plexusone/components/lit/pds-sequence-diagram.js';
-
 el.data = {
-  eyebrow: 'Identity-Only',            // optional header
   heading: 'Sign. Verify. Access.',
   actors: [
     { id: 'a', label: 'Agent',    role: 'agent' },
     { id: 'b', label: 'Resource', role: 'workload' },
   ],
   messages: [
-    { from: 'a', to: 'b', label: 'Signed request', note: 'RFC 9421', role: 'agent' },
-    { from: 'b', to: 'b', label: 'Verify signature', role: 'workload' },   // from==to → self-call
+    { from: 'a', to: 'b', label: 'Signed request', role: 'agent' },
     { from: 'b', to: 'a', label: '200 OK', role: 'workload', dashed: true },
   ],
-  footnote: '— solid: always · – – dashed: only on cache miss',
 };
 ```
 
-Full contract: [`contracts/sequence-diagram.json`](contracts/sequence-diagram.json).
-
-### `identity-badge`
-
-A verifiable AAuth identity chip — an agent, human, or workload — with an identifier,
-optional label, and lifecycle/verification status. Two open axes: `kind`
-(→ `--role-color-<kind>`) and `status` (→ `--status-color-<status>`). Variants
-`chip`/`card`; states verified/pending/unverified/revoked. Element:
-`<pds-identity-badge>`.
-
-```js
-import '@plexusone/components/lit/pds-identity-badge.js';
-
-el.data = {
-  identifier: 'aauth:billing@acme.example',
-  label: 'Billing Agent',
-  kind: 'agent',            // → var(--role-color-agent)
-  status: 'verified',       // → var(--status-color-verified)
-  variant: 'chip',          // or 'card' (adds identifier line + fingerprint)
-};
+```html
+<!-- slot-based — card (kind → --role-color-<kind> skins the frame) -->
+<pds-card kind="agent">
+  <span slot="eyebrow">Now · the assembled agent</span>
+  <h3>Assembled at runtime</h3>
+  <p>Picks its tool chain live, one call at a time.</p>
+</pds-card>
 ```
 
-Full contract: [`contracts/identity-badge.json`](contracts/identity-badge.json).
+Full contracts: [`contracts/`](contracts/) · live examples + API: the
+[gallery](docs/gallery/index.html).
 
 ## Consuming
 
