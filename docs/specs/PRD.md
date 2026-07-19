@@ -60,10 +60,15 @@ that multiple renderers conform to.
 
 ## 6. What makes this different (the wedge)
 
-**One component, every brand, live-swappable.** The gallery's hero interaction is a
-brand switcher that reskins the entire page — chrome *and* every Web Component — by
-flipping a single attribute. Single-brand libraries structurally cannot demonstrate
-this. It is both the product's value and its clearest proof.
+**Not** multi-brand theming — one component restyled per brand, even live-swapped, is table
+stakes (Material, Shadcn, and Salesforce Lightning all do it via tokens/CSS variables). The
+gallery's brand switcher is a nice *demonstration* of the token model, not a capability others
+lack. The genuine wedge is narrower: **two renderers from one contract** — the same component
+as a live Web Component *and* as static, server-generated HTML (a Go widget in
+`presentation-spec`) for the deck → video/capture pipeline, which no off-the-shelf library
+spans — plus **domain/presentation components** (protocol diagrams, identity badges) that
+aren't off the shelf. For ordinary single-runtime web UI, an existing token-themed library
+would serve. See [§8b Build vs. adopt](#8b-build-vs-adopt).
 
 ## 7. Functional requirements
 

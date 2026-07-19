@@ -11,8 +11,9 @@ The library serves three brands today — **AIStandards.io**, **PlexusOne**, and
 
 The **[Live Gallery](gallery/index.html)** renders every component with a **brand
 switcher** — flip between the three brands (including a light one) and watch the whole
-page, chrome and components alike, reskin instantly. That live reskin is the thing
-single-brand libraries structurally can't show; it is the product's value in one gesture.
+page, chrome and components alike, reskin instantly. That's a clean demonstration of the
+token model (though multi-brand theming itself is table stakes — Material and Shadcn do it
+too; what actually sets this library apart is the [build-vs-adopt rationale](specs/PRD.md)).
 
 ## The idea
 
